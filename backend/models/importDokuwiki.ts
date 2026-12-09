@@ -31,7 +31,8 @@ import type { ImportSession, ImportSessionSite, IngestResult } from './import.ts
  * Turndown. So the browser uploads an index of everything a body may point at (`index`), then the
  * bodies as they are.
  *
- * `dev/specs/dokuwiki-import.md` is the design; `.claude/rules/dokuwiki-import.md` the summary.
+ * See `dev/specs/dokuwiki-import.md` for the design and
+ * `dev/agent-guidance/rules/dokuwiki-import.md` for the summary.
  */
 
 /** How many plugin names a batch's line about them lists before it counts the rest. */

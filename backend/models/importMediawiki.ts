@@ -32,7 +32,8 @@ import type { ImportSession, ImportSessionSite, IngestResult } from './import.ts
  * converted (`helpers/mediawikiSyntax.ts`) and then `htmlToMarkdown`, which is cheerio and Turndown. So
  * the browser uploads an index of everything a body may point at (`index`), then the bodies as they are.
  *
- * `dev/specs/mediawiki-import.md` is the design; `.claude/rules/mediawiki-import.md` the summary.
+ * See `dev/specs/mediawiki-import.md` for the design and
+ * `dev/agent-guidance/rules/mediawiki-import.md` for the summary.
  */
 
 /** How many template names a batch's line about them lists before it counts the rest. */

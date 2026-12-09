@@ -138,7 +138,7 @@ const ALERT_KINDS: Record<string, { marker: string; label: string }> = {
 }
 
 /**
- * The inline blocks (`blocks/CLAUDE.md`), whose element is written back as `:block-name[value]{…}`.
+ * The inline blocks (`blocks/AGENTS.md`), whose element is written back as `:block-name[value]{…}`.
  * Only these: a container block's body is markdown of its own and has no inline form.
  */
 const INLINE_BLOCKS = new Set([

@@ -31,7 +31,7 @@ The constraints this is written against:
   feedback board. Every locale at that path is in the vault. Vaults do not nest.
 - **Vault content lives in the database only.** No storage target ever receives a vault page or a
   vault asset, in either direction.
-- **The CLAUDE.md migration rule applies.** The columns are new and nullable, so the migration that
+- **The migration rule in [AGENTS.md](../../AGENTS.md) applies.** The columns are new and nullable, so the migration that
   adds them converts nothing. No existing page becomes encrypted except through an explicit act
   ([§8.5](#85-moving-into-a-vault)).
 
@@ -406,7 +406,7 @@ see the vault in the tree at all.
 The guests group and the guest account can never be members. `PUT …/vaults/:id` refuses them.
 
 **A group listed as a member brings in whoever can staff that group.** `write:groups` may staff any
-ordinary group ([Permissions](../../CLAUDE.md#permissions)), so listing a group lets anybody holding
+ordinary group ([Permissions](../agent-guidance/permissions.md)), so listing a group lets anybody holding
 `write:groups` into the vault by adding themselves to it. The members editor says so beside the group
 picker. A vault that has to be closed to them lists users only.
 
@@ -715,7 +715,7 @@ in `db/schema.ts`).
 
 1. **Core.** Schema and migration, `helpers/vaultCrypto.ts` (seal/open with AAD, wrap/unwrap, share
    encoding), `models/vaults.ts` (in-memory state, `vaultFor`, single instance only), create/confirm/
-   unseal/seal with a single key, the constraints, `.claude/rules/vaults.md`.
+   unseal/seal with a single key, the constraints, `dev/agent-guidance/rules/vaults.md`.
 2. **Pages.** Read, save, history, the sealed screen, the 423 handling, access ([§7](#7-access)) and
    `vaultCondition` through every listing. Then everything in [§10](#10-what-a-vault-turns-off) that
    concerns pages.

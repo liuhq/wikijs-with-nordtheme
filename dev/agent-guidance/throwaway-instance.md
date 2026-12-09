@@ -1,12 +1,9 @@
----
-name: throwaway-instance
-description: Boot a disposable Wiki.js instance on its own database (port 3010), script its API or screenshot it with puppeteer-core, and tear it down. Use only when a change earns real-browser verification — new UI meeting a stylesheet written elsewhere, or a flow with real state (login, upload, save) — never against the dev instance.
----
-
 # Booting a throwaway instance
 
-For the cases the root CLAUDE.md's **How far to go verifying a change** says earn it, and never against a running dev instance: that database is somebody's own work,
-and its admin account may well have 2FA on, which cannot be scripted.
+Boot a disposable Wiki.js instance with a separate database on port 3010, exercise its API or take
+screenshots with `puppeteer-core`, then tear it down. Follow the
+[verification guidance](../../AGENTS.md#how-far-to-go-verifying-a-change) to decide when to use this
+procedure. A running development instance may contain someone else's work and require admin 2FA.
 
 **A database of its own, not a schema of its own.** Copy `config.yml` to `config.test.yml` with
 `port: 3010`, `db.db: wikitest` and `dataPath: ./data-test` — and leave `schema: wiki` alone. A second

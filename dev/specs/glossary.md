@@ -66,7 +66,7 @@ The constraints this is written against:
 | Tables | `glossaryTerms`, `glossaryTermRelations` in `backend/db/schema.ts`, one generated migration (`--name=glossary`) |
 | Model | `backend/models/glossary.ts`, exposed as `WIKI.models.glossary` |
 | API | `backend/api/glossary.ts`, schemas in `backend/api/schemas/` |
-| Permissions | `read:glossary` and `manage:glossary` in `PAGE_PERMISSIONS` and `LOCALE_PERMISSIONS` (`models/groups.ts`); the group editor's rule list (`GroupEditOverlay.vue`); the lists in CLAUDE.md |
+| Permissions | `read:glossary` and `manage:glossary` in `PAGE_PERMISSIONS` and `LOCALE_PERMISSIONS` (`models/groups.ts`); the group editor's rule list (`GroupEditOverlay.vue`); the [permission lists](../agent-guidance/permissions.md) |
 | Overlay | `frontend/src/components/GlossaryOverlay.vue`, registered in `MainOverlayDialog.vue`, opened by `siteStore.openGlossary()` |
 | Definition renderer | `frontend/src/renderers/glossary.js`, built on `createProseMarkdown` from `renderers/comment.js` ([§6.4](#64-the-definition)) |
 | Access | `frontend/src/stores/glossary.js`, from `GET /glossary/access` ([§4.5](#45-on-the-frontend)) |
@@ -573,7 +573,7 @@ whenever the render changed.
 ## 11. Suggested order
 
 1. Schema and migration; `read:glossary` and `manage:glossary` (model lists, `checkLocaleAccess`, the
-   seeded default rule, the group editor, CLAUDE.md); the site switch.
+   seeded default rule, the group editor, the [permission guidance](../agent-guidance/permissions.md)); the site switch.
 2. Model and API, including uniqueness, two-way relations, the `updatedAt` check and the audit entries.
 3. The overlay: list, view, form, and the Library menu row.
 4. URLs.

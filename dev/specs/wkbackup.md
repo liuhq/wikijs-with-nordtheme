@@ -255,8 +255,8 @@ an account into one, is precisely the escalation `api/groups.ts` guards with `el
 **The import routes take `manage:system`.** Anything narrower would have to re-implement those guards
 per record and would still amount to a route to every permission on the wiki.
 
-A dedicated `manage:import` would be a **new global permission**, which per `CLAUDE.md` is the
-maintainer's decision and not something to introduce alongside a feature. Express it with
+A dedicated `manage:import` would be a **new global permission**, which the [permission guidance](../agent-guidance/permissions.md)
+leaves to the maintainer. Express it with
 `manage:system` until somebody decides otherwise.
 
 ---
@@ -299,7 +299,7 @@ matters here is the shape of the decisions.
   HTML itself. See [§8](#8-the-bottleneck-that-shapes-the-schedule).
 - **Permissions.** Some 2.x permission names have no 3.x equivalent, and vice versa. **Drop the
   unmappable ones loudly** — into `manifest.warnings` and the import log. Never invent a mapping:
-  `CLAUDE.md` records that an unrecognised permission string silently never matches, so a wrong guess
+  the [permission guidance](../agent-guidance/permissions.md) records that an unrecognised permission string silently never matches, so a wrong guess
   hides controls with no error anywhere.
 - **Password hashes carry over.** Both versions use `bcryptjs` at cost 12 and store the same
   `$2a$12$…` string, so a 2.x hash is written straight into

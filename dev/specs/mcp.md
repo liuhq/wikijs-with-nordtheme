@@ -483,7 +483,7 @@ adds:
   switch; which sites an agent sees is decided by the page rules, like everything else it sees. The
   only per-site setting is the agent guidelines page ([§8.1](#81-admin--mcp)), because it names a page
   in that site's tree.
-- It goes into the group editor (`GroupEditOverlay.vue`) and the permissions list in `CLAUDE.md`,
+- It goes into the group editor (`GroupEditOverlay.vue`) and the [permission list](../agent-guidance/permissions.md),
   is offered to ordinary groups, and is granted to no group by default.
 
 ---
@@ -1113,7 +1113,7 @@ for the `write:scripts` warning and OAuth grants. What it needs to know comes wi
 
 ## 9. Suggested order
 
-1. **Foundation** — _done._ `use:mcp` in the group editor and `CLAUDE.md`; the `mcp` scope category, backend
+1. **Foundation** — _done._ `use:mcp` in the group editor and [permission guidance](../agent-guidance/permissions.md); the `mcp` scope category, backend
    and frontend; the instance-wide `mcp` settings blob and `models/mcp.ts`; the bearer hook admitting
    personal tokens on `/_mcp` and deferring their scope check to it; `api/mcp.ts`; the `updateMcp`
    audit action; `isMCPEnabled` in `system/info`. No token migration — the token table exists.

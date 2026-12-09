@@ -147,7 +147,7 @@ const state = reactive({
   /*
     Whether the server will accept ITEMS from this page, which is a question about the entry the menu
     belongs to rather than about this one -- so it is answered by the server and not worked out here.
-    See `manage:navigation` in the permissions section of CLAUDE.md.
+    See `manage:navigation` in `dev/agent-guidance/permissions.md`.
   */
   canEditItems: false,
   loading: 0

@@ -31,7 +31,7 @@ frontend `PageFeedback.vue` (the listing), `PageFeedbackIdea.vue` (an idea's hea
   already written for those pages, for every account, on nothing but `write:pages` at the board's
   own path. Ideas come after the board; an existing page is moved in, which asks `manage:pages` at
   the page.
-- **Access is the board's, all or nothing** — see [Permissions](../../CLAUDE.md#permissions). `feedback.ruleRefFor`
+- **Access is the board's, all or nothing** — see [Permissions](../permissions.md). `feedback.ruleRefFor`
   reads an in-memory list of every board (`reloadBoards`), which is why it costs `checkAccess` no
   query. Anything that creates, moves, retags or deletes a board's front page has to reload it:
   `pages.*` mutations call `feedback.pageChanged(editor)`, folder moves and renames call

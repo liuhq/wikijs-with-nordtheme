@@ -3,7 +3,7 @@
 Self-contained Lit components. Each lives in `blocks/block-<name>/component.js` — the glob in
 `rollup.config.mjs` picks up any directory matching `block-*` automatically, so a new block needs no
 config change. Output goes to `blocks/compiled/`, which the backend serves under `/_blocks/` —
-alongside the blocks a site has imported as packages, see [Distributing a block](../.claude/rules/distributing-blocks.md).
+alongside the blocks a site has imported as packages, see [Distributing a block](../dev/agent-guidance/rules/distributing-blocks.md).
 Blocks are loaded dynamically at runtime, which is why `_blocks/**` is excluded from
 Vite's `dynamicImportVarsOptions`. A block pulling in a heavy library is fine — nothing is fetched
 until its tag turns up in a page — and a library that still ships CommonJS works too, since the

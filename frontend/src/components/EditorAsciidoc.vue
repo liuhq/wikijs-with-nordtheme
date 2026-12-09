@@ -1054,7 +1054,7 @@ function wrapInBlock({ attributes, delimiter }) {
 
 /*
   One named handler per menu item rather than an inline call with arguments. Two statements in a Vue
-  template attribute is a build error the moment the file is formatted -- see the note in CLAUDE.md --
+  template attribute is a build error the moment the file is formatted -- see the note in AGENTS.md --
   and a single call would be fine, but these read better named than as five copies of an object
   literal in the template.
 */

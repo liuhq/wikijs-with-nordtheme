@@ -585,7 +585,7 @@ function removeAt(content: string, index: number, length: number): string {
  * 2.x wrote webfont class names — `mdi-home`, `las la-cog` — and 3.x dropped both fonts, so a name
  * stored as it stood would resolve to nothing. The frontend maps the legacy spellings for data
  * written before the fonts went, but there is no reason to write new ones: this is the only moment
- * the value is in hand, so it is rewritten here. See CLAUDE.md, Icons.
+ * the value is in hand, so it is rewritten here. See `dev/agent-guidance/rules/icons.md`.
  */
 function normalizeIcon(value: unknown): string | undefined {
   const raw = stringOf(value).trim()

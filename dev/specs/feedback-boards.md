@@ -347,8 +347,8 @@ asked at the board, for a submission and an edit alike. Adding it means:
   administrator narrows that with a DENY rule like any other page permission.
 - **First-run seed only, with no migration.** An installation seeded before this keeps its Users
   group as it is, so no account there can submit until an administrator adds `write:feedback` to a
-  rule. Nothing stored changes shape, so the CLAUDE.md migration rule does not apply: this changes
-  what a new installation starts with, not what an existing one holds. The help text under
+  rule. The migration rule in [AGENTS.md](../../AGENTS.md) does not apply because the stored
+  data keeps its shape. This changes what a new installation starts with. The help text under
   `acceptsIdeas` in the board editor names the permission, so the administrator of an older
   installation knows what is missing.
 
@@ -808,7 +808,7 @@ voted on changed status".
   `GET /feedback/boards`, read off the same in-memory list. The rule is still saved: it may be meant
   for a time when the board has been moved or deleted. It also offers `write:feedback` in its
   picker, except to the guests group.
-- **CLAUDE.md:** `write:feedback` joins the page permission list, with a line on what it covers and
+- **[Permission guidance](../agent-guidance/permissions.md).** `write:feedback` joins the page permission list, with a line on what it covers and
   the fact that the Users group is seeded with it, and the Permissions section says that a board's
   access covers everything under it.
 - **Sample content** (`helpers/sampleContent.js`): a board at `/feedback` with ten ideas spread
@@ -876,7 +876,7 @@ voted on changed status".
    with the author's upvote, edit and withdraw, and the rate limit.
 10. **Notifications:** the `feedback:status` event and the `feedbackStatus` category, with
      `watchedPageComment` and `mention` reacting to it.
-11. **Sample content and CLAUDE.md.** A *Feedback boards* section under Conventions, next to the
+11. **Sample content and agent guidance.** A *Feedback boards* section under Conventions, next to the
     blog's material, covering what an agent would get wrong: no row means open, thumbs regardless of
     site mode, the board's access covering everything under it, and a status comment emitting no
     `comment:new`.

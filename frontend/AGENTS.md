@@ -58,7 +58,7 @@ to the backend on **3000**, so the backend must be running too.
   `t('x', n, { count: n })` happens to work and `t('x', n, { bytes, sizes })` renders blanks.
 - Cross-component messaging uses the `EVENT_BUS` global (mitt).
 - State lives in Pinia option stores. For utilities and dates use `es-toolkit` and `Temporal` — see
-  [Utilities and dates](../CLAUDE.md#utilities-and-dates).
+  [Utilities and dates](../AGENTS.md#utilities-and-dates).
 
 ## Patched dependencies
 

@@ -39,7 +39,8 @@ import type { ImportSession, ImportSessionSite, IngestResult } from './import.ts
  * then `htmlToMarkdown`. So the browser uploads an index of everything a body may point at (`index`),
  * then the bodies as XWiki wrote them.
  *
- * `dev/specs/xwiki-import.md` is the design; `.claude/rules/xwiki-import.md` the summary.
+ * See `dev/specs/xwiki-import.md` for the design and
+ * `dev/agent-guidance/rules/xwiki-import.md` for the summary.
  */
 
 /** How many macro names a batch's line about them lists before it counts the rest. */

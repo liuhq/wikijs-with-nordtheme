@@ -27,7 +27,7 @@ under its `noteKey` prop. The site switch is `features.liveNotes` (on by default
 `collaborativeEditing`.
 
 - **Two permissions bound everything else**: `read:notes` to open a note and follow it live, and
-  `write:notes` to create one, write in one, and own one (see [Permissions](../../CLAUDE.md#permissions)). The
+  `write:notes` to create one, write in one, and own one (see [Permissions](../permissions.md)). The
   frontend learns them from `GET /sites/:siteId/notes/_access` (`liveNoteStore.ensureAccess`) — `_`
   because `access` is a key somebody could pick. A guest holding `read:notes` reads through the same
   routes and joins the room as a reader, with no awareness state of its own (every guest shares one

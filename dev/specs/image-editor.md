@@ -115,7 +115,7 @@ never edits an image never fetches it.
   one and a faint rule between rows, then **Undo**, **Redo** and **Reset** side by side at the bottom
   — the three that step through the history ([§3.3](#33-undo-redo-reset)). Dark in both themes, on `dark-4` — a step above the stage's
   near-black, so the two read as separate panes. It is a `.w-dark-surface`, which is what lets its
-  ordinary form controls render dark in light mode (see the frontend `CLAUDE.md`); the menus it opens
+  ordinary form controls render dark in light mode (see [frontend guidance](../../frontend/AGENTS.md)); the menus it opens
   (the aspect ratio, the colour picker) pass `dark` to `WMenu` for the same reason. An action that needs settings (Straighten, Crop, Trim, Resize, Pad, Redact,
   Adjust) opens its panel in the sidebar in place of the list — headed by the `.card-header` band a
   dialog opens with, the action's icon beside its name — with **Apply** and **Cancel** — Apply

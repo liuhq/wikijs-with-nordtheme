@@ -39,7 +39,7 @@ document is whether the client will run the app, and each has its own function:
 - **`fragmentsForBrowser`** — for a browser that will. The head alone, describing the page as THAT
   requester may see it (`pages.describePageForRequest`), which makes exactly the cut the page route
   makes: `read:pages` per path, and a page that is not live only for a session that may edit it (see
-  [Permissions](../../CLAUDE.md#permissions)). Never cached, because the answer is one reader's. It carries no body (the
+  [Permissions](../permissions.md)). Never cached, because the answer is one reader's. It carries no body (the
   app is about to draw the page properly, so a copy is bytes on every hard navigation for content the
   browser discards), never 404s (whether a path this reader may create is empty is the app's own flow
   to present) and adds no page-specific `noindex`.

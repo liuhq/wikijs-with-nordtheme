@@ -37,7 +37,8 @@ import type { ImportSession, ImportSessionSite, IngestResult } from './import.ts
  * cheerio and Turndown, and a Cloud backup's bodies are zstd that only this side can inflate. So the
  * browser uploads an index of everything a body may point at (`index`), then the bodies as they are.
  *
- * `dev/specs/confluence-import.md` is the design; `.claude/rules/confluence-import.md` the summary.
+ * See `dev/specs/confluence-import.md` for the design and
+ * `dev/agent-guidance/rules/confluence-import.md` for the summary.
  */
 
 /** What an index row is, by `kind`. Keys are joined with a newline, which no title or name holds. */

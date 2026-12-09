@@ -20,16 +20,16 @@ path in silence.
 - `controllers/` — non-API HTTP routes. `site.ts` serves per-site resources (logo, favicon, login
   background) under `/_site`; `icons.ts` serves icons under `/_icons`, implementing the part of the
   Iconify API protocol the frontend speaks (`/_icons/<prefix>.json?icons=a,b` and
-  `/_icons/<prefix>/<name>.svg`). Public and cached hard — see [Icons](../.claude/rules/icons.md). `blocks.ts` serves
+  `/_icons/<prefix>/<name>.svg`). Public and cached hard — see [Icons](../dev/agent-guidance/rules/icons.md). `blocks.ts` serves
   compiled blocks under `/_blocks`, from the built tree or from an imported package depending on the
-  block and the site — see [Distributing a block](../.claude/rules/distributing-blocks.md).
+  block and the site — see [Distributing a block](../dev/agent-guidance/rules/distributing-blocks.md).
   `rootFiles.ts` is the exception that registers at the root rather than under a prefix: `robots.txt`,
   `sitemap.xml` and `favicon.ico`, the names in `RESERVED_ROOT_FILES` a crawler asks for by
   convention. The first two are driven by the site's **General → SEO** settings, and the sitemap
   lists what the GUESTS group may read and nothing else; `favicon.ico` is the site's uploaded favicon
   (the same bytes as `/_site/current/favicon`), or the built-in one while none is uploaded.
 - `mcp/` — the Model Context Protocol server's protocol layer and tools, served by `controllers/mcp.ts`
-  at `/_mcp`. See [MCP server](../.claude/rules/mcp.md).
+  at `/_mcp`. See [MCP server](../dev/agent-guidance/rules/mcp.md).
 - `core/` — long-lived singletons: `config.ts` (yml + db-backed settings), `db.ts` (pg pool, Drizzle
   instance, migrations, LISTEN/NOTIFY pubsub), `logger.ts`, `scheduler.ts` (poolifier thread pool +
   postgres-backed job queue), and `startupChecks.ts` — what `preBoot()` makes sure of right after the
@@ -43,11 +43,11 @@ path in silence.
 - `modules/` — pluggable extensions, discovered from disk. Each module is a directory with a
   `definition.yml` (key, title, props/config schema) plus its implementation — e.g.
   `modules/authentication/local/`. `modules/storage/*` ships `db` and `disk` — see
-  [Storage targets](../.claude/rules/storage.md). `modules/analytics/*` is the odd one out: a pair of YAML files
-  and no implementation at all — see [Analytics](../.claude/rules/analytics.md).
+  [Storage targets](../dev/agent-guidance/rules/storage.md). `modules/analytics/*` is the odd one out: a pair of YAML files
+  and no implementation at all — see [Analytics](../dev/agent-guidance/rules/analytics.md).
 - `notifications/` — the notification categories (`categories/*.ts`, registered in `index.ts`) and
   the worker-side halves of delivery: the fan-out and the mail drain. Not under `modules/`, which
-  expects a `definition.yml` per directory. See [Notifications](../.claude/rules/notifications.md).
+  expects a `definition.yml` per directory. See [Notifications](../dev/agent-guidance/rules/notifications.md).
 - `tasks/simple/` — jobs run in-process by the scheduler; each exports `task(payload, { signal })`.
   File name is kebab-case, the task key is its camelCase form. `scheduler.taskTimeout` applies here
   as it does to workers, but a promise cannot be killed: at the timeout `signal` is aborted, and a
@@ -65,8 +65,8 @@ path in silence.
   the shape merged with `config.yml` and the db `settings` table.
 - `helpers/` — small pure utilities (`common.ts`, `config.ts`), plus two that are not: `storageFiles.ts`,
   the file-tree half of the storage modules that address content by path (see
-  [Storage targets](../.claude/rules/storage.md)), and `appShell.ts`, which describes a page in the HTML document
-  served for it (see [The app shell and SEO](../.claude/rules/app-shell-seo.md)).
+  [Storage targets](../dev/agent-guidance/rules/storage.md)), and `appShell.ts`, which describes a page in the HTML document
+  served for it (see [The app shell and SEO](../dev/agent-guidance/rules/app-shell-seo.md)).
 - `types/` — ambient declarations: `global.d.ts` (the `WIKI` global) and `fastify.d.ts` (session +
   route-permission augmentations).
 - `locales/` — `en.json` source strings (CrowdIn-managed).
@@ -141,7 +141,7 @@ Conventions established during the conversion, worth following in new code:
   (`permissions: ['manage:sites', ['manage:users', 'manage:groups']]`). `manage:system` bypasses every
   check. `@fastify/swagger`'s `transform` folds these into the OpenAPI description automatically —
   so declaring them is also how they get documented. Only **global** permissions belong here; see
-  [Permissions](../CLAUDE.md#permissions) for the other kind and how they are checked.
+  [Permissions](../dev/agent-guidance/permissions.md) for the other kind and how they are checked.
 - **A route that takes an upload refuses before reading it.** Fastify buffers a body in full before
   `preValidation`, let alone the handler, so a check written in the handler lets anybody make the
   server hold `bodyLimit` bytes per request just to be told no. `config.permissions` is already
@@ -150,7 +150,7 @@ Conventions established during the conversion, worth following in new code:
   on the query string BEFORE schema validation, so it has to cope with a missing or malformed value
   rather than trust the schema.
 - **A route a personal access token may call declares `config.scope`** — see
-  [Personal access tokens](../.claude/rules/personal-access-tokens.md). Leave it off an admin route or a credential
+  [Personal access tokens](../dev/agent-guidance/rules/personal-access-tokens.md). Leave it off an admin route or a credential
   route, which is what keeps tokens out of them.
 - **Every route needs a `schema`** with `summary`, `tags`, and response schemas. `hideUntagged` is on,
   so an untagged route is invisible in the API docs. Reuse `$ref` schemas from `api/schemas/`.

@@ -59,7 +59,7 @@ export const ELEVATED_PERMISSIONS = [
  * so a name that is not on this list simply never matches anything, and whoever needs to ask "is
  * this a real permission" needs one list to ask. `helpers/pageRules.ts` documents the other kind.
  *
- * Adding a name is the maintainer's call — see CLAUDE.md.
+ * Adding a name is the maintainer's call — see `dev/agent-guidance/permissions.md`.
  */
 export const GLOBAL_PERMISSIONS = [
   'access:admin',

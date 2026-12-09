@@ -516,7 +516,7 @@ A Lit block in `blocks/block-data-table/`. The query is the block's body; presen
 Column headers can be clicked to re-sort locally. Select values are drawn as badges in their option
 colors (`shared/tones.js`), page references as links, and users as avatar and name.
 
-Rules it has to follow (from `blocks/CLAUDE.md`):
+Rules it has to follow (from [block guidance](../../blocks/AGENTS.md)):
 
 - **Every value is text.** It is drawn through Lit's escaping, never `unsafeHTML`. A `url` value is
   scheme-checked again before it becomes an `href`. A `longtext` value is drawn from the server's
@@ -644,7 +644,7 @@ files, all in the same commit as the move itself.
 | Editor | `components/PageDataForm.vue` in the properties panel and the editor side pane; the collab `Y.Map` |
 | Page | `components/PageDataCard.vue` |
 | Blocks | `blocks/block-data-table/`, `blocks/block-data-value/`; the query builder in the block content overlay |
-| Rule | `.claude/rules/structured-data.md`, with `paths:` covering all of the above |
+| Rule | `dev/agent-guidance/rules/structured-data.md`, with `paths:` covering all of the above |
 
 ---
 
