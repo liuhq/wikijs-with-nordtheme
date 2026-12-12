@@ -1,0 +1,15 @@
+services:
+  app:
+    volumes:
+      - ../config.sample.yml:/workspace/config.yml:ro
+
+  db:
+    # The app shares this service's network namespace.
+    ports:
+      - '127.0.0.1:3000:3000'
+      - '127.0.0.1:3001:3001'
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres']
+      interval: 2s
+      timeout: 5s
+      retries: 20

@@ -31,6 +31,35 @@
 - Chat with us on [Discord](https://discord.gg/rcxt9QS2jd)
 - [Translations](https://docs.js.wiki/dev/translations) *(We need your help!)*
 
+## Development
+
+Use the project's Docker Dev Container for development and browser previews. With Docker Compose
+and Just installed on the host, run these commands from the repository root to start `app` and
+PostgreSQL, install dependencies, and build the initial assets.
+
+```sh
+just up
+just install
+just build
+```
+
+Run `just dev-backend` in one terminal and `just dev` in another for Vite hot reload at
+[http://127.0.0.1:3001](http://127.0.0.1:3001).
+
+To preview a production build, stop the development commands and run `just preview`. Wiki.js serves
+the built assets at [http://127.0.0.1:3000](http://127.0.0.1:3000).
+
+The container mounts `config.sample.yml` as `/workspace/config.yml` for both the backend and Vite.
+Use `just shell` for other development commands. Run `just down` to stop the containers and retain
+the development database in its Docker volume.
+
+Run `just clean` to remove the generated `assets/` and `blocks/compiled/` directories. This works
+after the containers have stopped. Run `just build` to regenerate the outputs in the container.
+
+Run `just clean-data` to reset the development data. After confirmation, it stops the containers and
+permanently deletes the development PostgreSQL volume and the workspace's `data/` directory. Run
+`just up` followed by `just dev-backend` to initialize a fresh database.
+
 <h2 align="center">Donate</h2>
 
 <div align="center">

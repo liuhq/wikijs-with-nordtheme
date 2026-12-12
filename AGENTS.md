@@ -43,15 +43,16 @@ The backend is **TypeScript 7**; `frontend/` and `blocks/` are JavaScript. See
 
 ### Root
 
-- `config.yml` — instance config (copy of `config.sample.yml`). Read by the backend at boot *and* by
-  `frontend/vite.config.js` in dev mode to learn the proxy target port.
+- `config.yml` — instance config read by the backend at boot and by `frontend/vite.config.js` in
+  dev mode to learn the proxy target port. The `just` workflow mounts `config.sample.yml` at this
+  path inside the development container.
 - `assets/` — **build output** of the frontend (`vite build` writes here), plus static assets under
   `assets/_assets/`. Served by the backend. Don't hand-edit.
 - `dev/` — deployment/packaging artifacts: `dev/build/Dockerfile` (production image), `dev/chart/`
   (the 3.x Helm chart, published as an OCI artifact — its `README.md` is the reference), `dev/packer/`.
   `dev/helm/` is the 2.x chart and nothing for 3.x should be built on it.
-- `.devcontainer/` — VS Code dev container (app + postgres + pgAdmin + mailpit via docker-compose).
-  Mailpit is the mail server for development: it accepts everything and delivers nothing, so a
+- `.devcontainer/` — project Dev Container with app and PostgreSQL services. The VS Code
+  configuration also starts pgAdmin and Mailpit. Mailpit accepts everything and delivers nothing, so a
   confirmation link or a password reset lands in a web inbox at `http://localhost:8025` rather than a
   real mailbox. Point the wiki at it under **Admin → Mail** — host `localhost`, port 1025, TLS off,
   no credentials.
@@ -66,7 +67,10 @@ The backend is **TypeScript 7**; `frontend/` and `blocks/` are JavaScript. See
 
 ## Commands
 
-Run backend commands from `backend/`, frontend from `frontend/`, blocks from `blocks/`.
+**Run development, builds, and checks in the project's `app` development container.** Start the
+container and its PostgreSQL service with `just up`. Use `just shell` for commands beyond the recipes
+listed in [Development](./README.md#development). Inside the container, run workspace commands from
+`backend/`, `frontend/`, or `blocks/` as appropriate.
 
 ```sh
 # backend

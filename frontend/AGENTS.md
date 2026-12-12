@@ -28,8 +28,8 @@ initializers → mount. There is no UI framework: `src/components/shared/` is th
 
 Path alias `@` → `frontend/src` (defined in `vite.config.js`; `jsconfig.json` mirrors it for the IDE).
 
-Dev server runs on **3001** and proxies `/_api`, `/_blocks`, `/_icons`, `/_site`, `/_thumb`, `/_user`
-to the backend on **3000**, so the backend must be running too.
+In the `app` development container, Vite runs on **3001** and proxies `/_api`, `/_blocks`, `/_icons`,
+`/_site`, `/_thumb`, `/_user` to the backend on **3000**, so the backend must be running too.
 
 ## Frontend patterns
 
