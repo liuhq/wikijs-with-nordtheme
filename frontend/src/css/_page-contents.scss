@@ -40,6 +40,7 @@
   through `additionalData`, but that reaches only the files Vite itself hands to Sass -- a partial pulled
   in by `@use` from `app.scss` is resolved by Sass, and arrives without it.
 */
+@use 'nord';
 @use 'palette' as *;
 
 /*
@@ -92,16 +93,18 @@
 }
 
 .page-contents {
+  @include nord.code-light;
+
   /* -- Palette ----------------------------------------------------------------- */
 
   /* Ink at three strengths: body, secondary (quotes, captions), and incidental (gutters, markers) */
-  --content-ink: #26292e;
-  --content-ink-muted: #5b616b;
-  --content-ink-faint: #8a9099;
+  --content-ink: var(--nord0);
+  --content-ink-muted: var(--nord3);
+  --content-ink-faint: var(--nord-neutral-7);
 
   --content-link: var(--color-primary);
   /* A link to a page that does not exist yet -- see `.is-broken-link` under LINKS */
-  --content-link-broken: var(--color-red-8);
+  --content-link-broken: var(--nord-negative);
   /* The page's own title, in the site's colour -- see the gradient rule under `h1` */
   --content-h1: var(--color-primary);
   /*
@@ -143,32 +146,14 @@
     span or a row header inside a table body, translucent so it works on either. The head of a table is
     no longer one of them; see `--content-table-head` below.
   */
-  --content-surface-code: #f4f6f8;
+  --content-surface-code: var(--nord-code-surface);
   --content-surface-alt: rgba(0, 0, 0, 0.04);
 
-  /*
-    The head of a table, drawn as a title bar: the graded near-black the app's own dialog headers use
-    (`.card-header` in `_base.scss`), so a table reads as a panel with a bar on top rather than as a
-    grid with tinted text in its first row. Literal values, because this file takes no SCSS palette.
-
-    The near end of the grade -- the one the radial starts from, at bottom right -- is a step up the
-    app's dark ramp from what `.card-header` starts at: `$dark-2` here against its `$dark-3`. Against a
-    white page the whole bar reads darker than it measures, and at `$dark-3` the grade had nowhere to go
-    but flat. On a dark page it does not need the help, so the dark block puts `$dark-3` back.
-
-    The far end and the ink are the same in both themes, because a bar this dark is already the chrome
-    it is meant to be on either.
-  */
-  --content-table-head: #292f39;
-  --content-table-head-grade: #0d1117;
-  /*
-    Dimmed rather than pure white: the head labels the columns, and at full strength white on
-    near-black it reads louder than the content it introduces.
-  */
-  --content-table-head-ink: rgba(255, 255, 255, 0.82);
-  /* -> The grid lines INSIDE the bar, which `--content-rule` cannot draw: a 12%-black hairline is
-        invisible on near-black */
-  --content-table-head-rule: rgba(255, 255, 255, 0.12);
+  /* The table header uses an elevated surface in each mode. */
+  --content-table-head: var(--nord5);
+  --content-table-head-grade: var(--nord4);
+  --content-table-head-ink: var(--nord0);
+  --content-table-head-rule: rgba(46, 52, 64, 0.17);
   /*
     The body's two row colours. The plain row is tinted too, faintly: on the white article column an
     untinted row IS the page, and a table whose rows are half page and half band reads as stripes drawn
@@ -184,7 +169,7 @@
   */
   --content-table-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 3px 10px rgba(0, 0, 0, 0.05);
 
-  --content-mark: #fdf1a0;
+  --content-mark: color-mix(in srgb, var(--nord13) 65%, var(--nord6));
   /*
     A heading flashed for having stopped short of the top (see `.is-anchor-flashed`). A tint of the
     site's accent rather than the mark's yellow -- the theme's colour for what has to catch the eye --
@@ -220,7 +205,7 @@
   --content-image-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.14);
 
   /* The box behind the tick of a done task-list item; the tick itself is white in both themes */
-  --content-tick: #5b616b;
+  --content-tick: var(--nord3);
   /* -> And the empty box of an item still to do, white whatever surface the content sits on */
   --content-tick-empty: #fff;
 
@@ -260,42 +245,35 @@
   --content-step-glow: 0 0 8px color-mix(in srgb, var(--content-step) 50%, transparent);
 
   /* Admonition hues: the bar and the wash behind it, per severity */
-  --content-info: #1867c0;
-  --content-info-wash: rgba(24, 103, 192, 0.08);
-  --content-success: #0f7b53;
-  --content-success-wash: rgba(15, 123, 83, 0.08);
-  --content-warning: #a35a00;
-  --content-warning-wash: rgba(163, 90, 0, 0.09);
-  --content-danger: #c02636;
-  --content-danger-wash: rgba(192, 38, 54, 0.08);
+  --content-info: var(--nord-primary);
+  --content-info-wash: color-mix(in srgb, var(--nord10) 12%, transparent);
+  --content-success: var(--nord-positive);
+  --content-success-wash: color-mix(in srgb, var(--nord14) 22%, transparent);
+  --content-warning: var(--nord-warning);
+  --content-warning-wash: color-mix(in srgb, var(--nord13) 28%, transparent);
+  --content-danger: var(--nord-negative);
+  --content-danger-wash: color-mix(in srgb, var(--nord11) 12%, transparent);
   /*
     A fifth hue, for `[!IMPORTANT]`: it sits between "worth knowing" and "watch out", which is exactly
     the gap the other four leave. Purple because GitHub uses purple, and a reader who knows the marker
     from there should recognise the colour here.
   */
-  --content-important: #6f42c1;
-  --content-important-wash: rgba(111, 66, 193, 0.08);
+  --content-important: var(--nord-accent);
+  --content-important-wash: color-mix(in srgb, var(--nord15) 18%, transparent);
 
-  /*
-    Code tokens, after GitHub's syntax themes.
-
-    The FALLBACK, for a site that has chosen no code theme: `App.vue` injects the highlight.js theme
-    picked under Admin → Theme, scoped to this same element, and being injected later it takes
-    precedence over everything below at equal weight. Without either, a code block would render as
-    uncoloured monospace, which is what it did before both halves existed.
-  */
-  --content-code-comment: #6a737d;
-  --content-code-keyword: #cf222e;
-  --content-code-string: #0a3069;
-  --content-code-number: #0550ae;
-  --content-code-title: #7c3aed;
-  --content-code-type: #953800;
-  --content-code-attr: #0550ae;
-  --content-code-meta: #57606a;
-  --content-code-addition: #1a7f37;
-  --content-code-addition-wash: rgba(26, 127, 55, 0.12);
-  --content-code-deletion: #cf222e;
-  --content-code-deletion-wash: rgba(207, 34, 46, 0.12);
+  /* The bundled code palette follows appearance. Admin-selected stylesheets can override it. */
+  --content-code-comment: var(--nord-code-comment);
+  --content-code-keyword: var(--nord-code-keyword);
+  --content-code-string: var(--nord-code-string);
+  --content-code-number: var(--nord-code-number);
+  --content-code-title: var(--nord-code-title);
+  --content-code-type: var(--nord-code-type);
+  --content-code-attr: var(--nord-code-attr);
+  --content-code-meta: var(--nord-code-meta);
+  --content-code-addition: var(--nord-code-addition);
+  --content-code-addition-wash: color-mix(in srgb, var(--nord14) 12%, transparent);
+  --content-code-deletion: var(--nord-code-deletion);
+  --content-code-deletion-wash: color-mix(in srgb, var(--nord11) 12%, transparent);
 
   color: var(--content-ink);
   /*
@@ -349,27 +327,25 @@
   */
   @at-root .body--dark & {
     @media not print {
-      --content-ink: rgba(255, 255, 255, 0.87);
-      --content-ink-muted: rgba(255, 255, 255, 0.62);
-      --content-ink-faint: rgba(255, 255, 255, 0.42);
+      @include nord.code-dark;
+
+      --content-ink: var(--nord6);
+      --content-ink-muted: var(--nord4);
+      --content-ink-faint: var(--nord-neutral-5);
 
       /* -> The mid-tone brand blue is too dim on a dark surface; see `--color-primary-light` */
       --content-link: var(--color-primary-light);
-      --content-link-broken: var(--color-red-3);
+      --content-link-broken: color-mix(in srgb, var(--nord11) 62%, var(--nord6));
       --content-h1: var(--color-primary-light);
 
       --content-rule: rgba(255, 255, 255, 0.16);
       --content-rule-strong: rgba(255, 255, 255, 0.32);
       --content-h2-rule: rgba(255, 255, 255, 0.45);
 
-      /* Matches the app's own `dark-4` panel, so code sits a step above the page rather than below it */
-      --content-surface-code: #161b22;
       --content-surface-alt: rgba(255, 255, 255, 0.07);
 
       /*
-        The head keeps its colours -- see the light block -- but the shadow under the table cannot: a 5%
-        black drop is invisible on a dark page. Deepened, and no wider, so it still reads as the panel
-        being lifted rather than as a glow around it.
+        A stronger shadow keeps the table edge visible on Polar Night.
       */
       --content-table-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 10px rgba(0, 0, 0, 0.32);
 
@@ -378,11 +354,12 @@
       --content-table-row: rgba(255, 255, 255, 0.02);
       --content-table-row-alt: rgba(255, 255, 255, 0.055);
 
-      /* -> Back to `.card-header`'s own near end: on a dark page the bar reads as dark as it measures,
-            and the extra step the light theme needs would leave the head sitting above the page */
-      --content-table-head: #1e232a;
+      --content-table-head: var(--nord2);
+      --content-table-head-grade: var(--nord1);
+      --content-table-head-ink: var(--nord6);
+      --content-table-head-rule: rgba(216, 222, 233, 0.16);
 
-      --content-mark: #6b5d13;
+      --content-mark: color-mix(in srgb, var(--nord13) 28%, var(--nord0));
       --content-flash: color-mix(in srgb, var(--color-accent) 45%, transparent);
 
       /* -> Lifted off the dark page, and mixed from the lighter blue for the same reason links are */
@@ -416,29 +393,16 @@
       */
       --content-step-glow: 0 0 10px color-mix(in srgb, var(--color-primary-light) 70%, transparent);
 
-      --content-info: #6ab0ff;
-      --content-info-wash: rgba(106, 176, 255, 0.12);
-      --content-success: #4ecf9a;
-      --content-success-wash: rgba(78, 207, 154, 0.12);
-      --content-warning: #f3b661;
-      --content-warning-wash: rgba(243, 182, 97, 0.12);
-      --content-danger: #ff8b8b;
-      --content-danger-wash: rgba(255, 139, 139, 0.12);
-      --content-important: #c4a7ff;
-      --content-important-wash: rgba(196, 167, 255, 0.12);
-
-      --content-code-comment: #8b949e;
-      --content-code-keyword: #ff7b72;
-      --content-code-string: #a5d6ff;
-      --content-code-number: #79c0ff;
-      --content-code-title: #d2a8ff;
-      --content-code-type: #ffa657;
-      --content-code-attr: #79c0ff;
-      --content-code-meta: #8b949e;
-      --content-code-addition: #56d364;
-      --content-code-addition-wash: rgba(46, 160, 67, 0.15);
-      --content-code-deletion: #ffa198;
-      --content-code-deletion-wash: rgba(248, 81, 73, 0.15);
+      --content-info: var(--nord8);
+      --content-info-wash: color-mix(in srgb, var(--content-info) 12%, transparent);
+      --content-success: var(--nord14);
+      --content-success-wash: color-mix(in srgb, var(--content-success) 12%, transparent);
+      --content-warning: var(--nord13);
+      --content-warning-wash: color-mix(in srgb, var(--content-warning) 12%, transparent);
+      --content-danger: color-mix(in srgb, var(--nord11) 62%, var(--nord6));
+      --content-danger-wash: color-mix(in srgb, var(--nord11) 16%, transparent);
+      --content-important: var(--nord15);
+      --content-important-wash: color-mix(in srgb, var(--content-important) 12%, transparent);
     }
   }
 
@@ -1888,11 +1852,14 @@
   }
 
   .hljs-string,
-  .hljs-regexp,
   .hljs-template-tag,
-  .hljs-template-variable,
-  .hljs-addition {
+  .hljs-template-variable {
     color: var(--content-code-string);
+  }
+
+  .hljs-regexp,
+  .hljs-char.escape_ {
+    color: var(--nord-code-regexp);
   }
 
   .hljs-number,

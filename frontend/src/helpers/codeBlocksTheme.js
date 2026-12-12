@@ -13,12 +13,14 @@ const HLJS_THEMES = import.meta.glob('../../node_modules/highlight.js/styles/**/
   import: 'default'
 })
 
-/**
- * The stylesheet of a highlight.js theme, as a string, or null for a name highlight.js does not ship.
- *
- * @param {string} name The theme as `codeBlocksTheme` stores it -- `github-dark`, `base16/ashes`.
- */
+/** The saved upstream default now uses the bundled Nord palette. */
+export const DEFAULT_CODE_BLOCKS_THEME = 'github-dark'
+
+/** An empty string selects the bundled palette. An unknown stylesheet returns null. */
 export async function loadCodeBlocksTheme(name) {
+  if (name === DEFAULT_CODE_BLOCKS_THEME) {
+    return ''
+  }
   const load = HLJS_THEMES[`../../node_modules/highlight.js/styles/${name}.min.css`]
   return load ? load() : null
 }

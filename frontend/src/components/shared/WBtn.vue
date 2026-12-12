@@ -309,7 +309,8 @@ const styles = computed(() => {
     // -> Solid buttons default to white text, matching the palette's intended contrast
     out.color = `var(--color-${props.textColor ?? 'white'})`
   } else if (props.color || props.textColor) {
-    out.color = `var(--color-${props.textColor ?? props.color})`
+    const ink = props.textColor ?? props.color
+    out.color = `var(--color-${ink === 'primary' ? 'primary-ink' : ink})`
   }
 
   return out

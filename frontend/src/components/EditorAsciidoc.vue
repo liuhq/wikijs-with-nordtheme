@@ -390,6 +390,7 @@ import { renderPermissionsOf, sanitizeRender } from '@/helpers/sanitizeRender'
 
 import { debounce } from 'es-toolkit/function'
 import * as monaco from 'monaco-editor'
+import { useMonacoTheme } from '@/composables/monacoTheme'
 import { Position, Range } from 'monaco-editor'
 import { AsciidocRenderer } from '@/renderers/asciidoc'
 
@@ -405,6 +406,7 @@ const userStore = useUserStore()
 // I18N
 
 const { t } = useI18n()
+const monacoTheme = useMonacoTheme()
 
 // COMPUTED
 
@@ -1567,19 +1569,6 @@ onMounted(async () => {
 
   registerAsciidocLanguage()
 
-  // -> Define Monaco Theme
-  monaco.editor.defineTheme('wikijs', {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [],
-    colors: {
-      'editor.background': '#070a0d',
-      'editor.lineHighlightBackground': '#0d1117',
-      'editorLineNumber.foreground': '#546e7a',
-      'editorGutter.background': '#0d1117'
-    }
-  })
-
   // -> Initialize Monaco Editor
   editor = monaco.editor.create(monacoRef.value, {
     automaticLayout: true,
@@ -1594,7 +1583,7 @@ onMounted(async () => {
     padding: { top: 10, bottom: 10 },
     scrollBeyondLastLine: false,
     tabSize: 2,
-    theme: 'wikijs',
+    theme: monacoTheme.value,
     value: pageStore.content,
     wordWrap: 'on'
   })
@@ -1939,13 +1928,7 @@ $editor-preview-height: calc(100vh - 64px - 96px - 32px);
     height: $editor-height;
     overflow: hidden;
 
-    // -> The page's own background in each theme: this is the render, and a tint here is a tint the article does not have
-    @at-root .body--light & {
-      background-color: #fff;
-    }
-    @at-root .body--dark & {
-      background-color: $dark;
-    }
+    background-color: var(--nord-canvas);
     &-enter-active,
     &-leave-active {
       transition: max-width 0.5s ease;

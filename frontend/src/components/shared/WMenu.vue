@@ -1,11 +1,4 @@
 <template>
-  <!--
-    `bg-[var(--color-white)]` rather than `bg-white`, and likewise for the text colour: Quasar defines
-    `.bg-white { background: #fff !important }` unlayered, which outranks every layered Tailwind rule
-    including the `dark:` variant -- so the plain utility would pin this surface to white in dark mode.
-    An arbitrary-value utility has a class name Quasar does not define, so the variant works.
-    Phase 5 can put the plain utilities back.
-  -->
   <span ref="placeholderEl" class="hidden" aria-hidden="true" />
   <teleport to="body">
     <!-- Click-away catcher; transparent, and below the menu itself -->
@@ -21,7 +14,7 @@
         ref="floatEl"
         role="menu"
         v-bind="$attrs"
-        class="w-menu fixed overflow-auto rounded shadow-menu"
+        class="w-menu fixed overflow-auto rounded shadow-menu bg-[var(--nord-panel)] text-[var(--nord-ink)]"
         :class="[surfaceClass, contentClass]"
         :style="[floatStyle, { zIndex: catcherZ + 1 }]"
         @click="onContentClick">
@@ -140,14 +133,7 @@ const props = defineProps({
   }
 })
 
-/*
-  `bg-[var(--color-white)]` rather than `bg-white`: see the comment at the top of the template.
-*/
-const surfaceClass = computed(() =>
-  props.dark
-    ? 'w-dark-surface bg-[var(--color-dark-3)] text-[var(--color-white)]'
-    : 'bg-[var(--color-white)] text-[var(--color-black)] dark:bg-dark-3 dark:text-white'
-)
+const surfaceClass = computed(() => (props.dark ? 'w-dark-surface' : ''))
 
 const emit = defineEmits(['update:modelValue', 'show', 'hide'])
 

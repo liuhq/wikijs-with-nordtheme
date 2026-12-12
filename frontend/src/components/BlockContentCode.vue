@@ -25,6 +25,7 @@ import { onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import * as monaco from 'monaco-editor'
+import { useMonacoTheme } from '@/composables/monacoTheme'
 import { debounce } from 'es-toolkit/function'
 
 import { useCommonStore } from '@/stores/common'
@@ -92,6 +93,7 @@ const commonStore = useCommonStore()
 // I18N
 
 const { t } = useI18n()
+const monacoTheme = useMonacoTheme()
 
 // DATA
 
@@ -178,19 +180,6 @@ const renderPreviewSoon = debounce(renderPreview, PREVIEW_DELAY)
 // LIFECYCLE
 
 onMounted(() => {
-  // -> The markdown editor's theme, defined again here because that component may never have mounted
-  monaco.editor.defineTheme('wikijs', {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [],
-    colors: {
-      'editor.background': '#070a0d',
-      'editor.lineHighlightBackground': '#0d1117',
-      'editorLineNumber.foreground': '#546e7a',
-      'editorGutter.background': '#0d1117'
-    }
-  })
-
   editor = monaco.editor.create(monacoEl.value, {
     automaticLayout: true,
     fontSize: 14,
@@ -200,7 +189,7 @@ onMounted(() => {
     padding: { top: 10, bottom: 10 },
     scrollBeyondLastLine: false,
     tabSize: 2,
-    theme: 'wikijs',
+    theme: monacoTheme.value,
     value: props.modelValue,
     // -> Off: a diagram's source is structured by its indentation, and wrapping a long line of it
     //    where the pane happens to end reads as a line of its own
@@ -268,12 +257,12 @@ onBeforeUnmount(() => {
     min-height: 0;
 
     &--preview {
+      background-color: var(--nord-canvas);
+
       @at-root .body--light & {
-        background-color: #fff;
         border-left: 1px solid $grey-4;
       }
       @at-root .body--dark & {
-        background-color: $dark-5;
         border-left: 1px solid $dark-2;
       }
 

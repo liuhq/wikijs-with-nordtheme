@@ -152,6 +152,7 @@ import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import * as monaco from 'monaco-editor'
+import { useMonacoTheme } from '@/composables/monacoTheme'
 
 import { MarkdownRenderer } from '@/renderers/markdown'
 
@@ -183,6 +184,7 @@ const userStore = useUserStore()
 // I18N
 
 const { t } = useI18n()
+const monacoTheme = useMonacoTheme()
 
 // META
 
@@ -349,19 +351,6 @@ function mountEditor() {
   }
   disposeEditor()
 
-  // -> The markdown editor's theme, defined again here because that component may never have mounted
-  monaco.editor.defineTheme('wikijs', {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [],
-    colors: {
-      'editor.background': '#070a0d',
-      'editor.lineHighlightBackground': '#0d1117',
-      'editorLineNumber.foreground': '#546e7a',
-      'editorGutter.background': '#0d1117'
-    }
-  })
-
   originalModel = monaco.editor.createModel(state.selected.pageContent ?? '', 'markdown')
   modifiedModel = monaco.editor.createModel(state.selected.content ?? '', 'markdown')
 
@@ -375,7 +364,7 @@ function mountEditor() {
     originalEditable: false,
     readOnly: false,
     scrollBeyondLastLine: false,
-    theme: 'wikijs',
+    theme: monacoTheme.value,
     wordWrap: 'on'
   })
   diffEditor.setModel({ original: originalModel, modified: modifiedModel })

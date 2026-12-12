@@ -456,6 +456,7 @@ import { renderPermissionsOf, sanitizeRender } from '@/helpers/sanitizeRender'
 import { fileOpen } from 'browser-fs-access'
 import { debounce } from 'es-toolkit/function'
 import * as monaco from 'monaco-editor'
+import { useMonacoTheme } from '@/composables/monacoTheme'
 import { Position, Range } from 'monaco-editor'
 import { language as markdownLanguage } from 'monaco-editor/languages/definitions/markdown/markdown.js'
 import { MarkdownRenderer } from '@/renderers/markdown'
@@ -502,6 +503,7 @@ const docStore = props.noteKey ? liveNoteStore : pageStore
 // I18N
 
 const { t } = useI18n()
+const monacoTheme = useMonacoTheme()
 
 // COMPUTED
 
@@ -2082,26 +2084,6 @@ onMounted(async () => {
 
   md = new MarkdownRenderer(editorStore.editors.markdown)
 
-  // -> Define Monaco Theme
-  monaco.editor.defineTheme('wikijs', {
-    base: 'vs-dark',
-    inherit: true,
-    // -> Both taken from HedgeDoc's editor. The app's own `--color-amber` reads as yellow against a
-    //    background this dark
-    rules: [
-      { token: 'keyword.heading', foreground: 'eda15e', fontStyle: 'bold' },
-      { token: 'link.text', foreground: '8bc577' },
-      // -> A block's name, `::block-tabs` or `:block-color` -- see `markdownLanguageForTheme`
-      { token: 'block.name', foreground: 'f5a9c8' }
-    ],
-    colors: {
-      'editor.background': '#070a0d',
-      'editor.lineHighlightBackground': '#0d1117',
-      'editorLineNumber.foreground': '#546e7a',
-      'editorGutter.background': '#0d1117'
-    }
-  })
-
   // -> Set rather than left to Monaco's lazy loader, which would register the stock tokenizer: a
   //    provider set directly is used in place of the loader's factory, and replaces one it already made
   monaco.languages.setMonarchTokensProvider('markdown', markdownLanguageForTheme())
@@ -2128,7 +2110,7 @@ onMounted(async () => {
     padding: { top: 10, bottom: 10 },
     scrollBeyondLastLine: false,
     tabSize: 2,
-    theme: 'wikijs',
+    theme: monacoTheme.value,
     value: docStore.content,
     wordWrap: 'on'
   })
@@ -2610,13 +2592,7 @@ $editor-height-mobile: calc(100vh - 112px - 16px);
     height: $editor-height;
     overflow: hidden;
 
-    // -> The page's own background in each theme: this is the render, and a tint here is a tint the article does not have
-    @at-root .body--light & {
-      background-color: #fff;
-    }
-    @at-root .body--dark & {
-      background-color: $dark;
-    }
+    background-color: var(--nord-canvas);
     // @include until($tablet) {
     //   display: none;
     // }
@@ -2780,8 +2756,8 @@ $editor-height-mobile: calc(100vh - 112px - 16px);
         cursor: help;
       }
       .tabset {
-        background-color: $teal-7;
-        color: $teal-2 !important;
+        background-color: var(--nord-secondary);
+        color: var(--nord6) !important;
         padding: 5px 12px;
         font-size: 14px;
         font-weight: 500;
@@ -2791,8 +2767,8 @@ $editor-height-mobile: calc(100vh - 112px - 16px);
           display: none;
         }
         &-header {
-          background-color: $teal-5;
-          color: #fff !important;
+          background-color: var(--nord-secondary);
+          color: var(--nord6) !important;
           padding: 5px 12px;
           font-size: 14px;
           font-weight: 500;
@@ -2802,13 +2778,10 @@ $editor-height-mobile: calc(100vh - 112px - 16px);
           }
         }
         &-content {
-          border-left: 5px solid $teal-5;
-          background-color: $teal-1;
+          border-left: 5px solid var(--nord7);
+          background-color: color-mix(in srgb, var(--nord7) 14%, var(--nord-canvas));
           padding: 0 15px 15px;
           overflow: hidden;
-          @at-root .theme--dark & {
-            background-color: rgba($teal-5, 0.1);
-          }
         }
       }
     }

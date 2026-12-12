@@ -202,10 +202,20 @@ function applyAccessibility() {
   defaults a new site starts with (`backend/models/sites.ts`). The colour vision setting still applies
   on top, since that is the reader's need rather than the site's.
 */
-const ADMIN_COLORS = {
-  primary: '#1976D2',
-  secondary: '#02C39A',
-  accent: '#FF9800'
+const UPSTREAM_COLORS = {
+  primary: '#1976d2',
+  secondary: '#02c39a',
+  accent: '#ff9800',
+  header: '#000000',
+  sidebar: '#1976d2'
+}
+
+/** Resolve stock colors for display while keeping the saved site theme intact. */
+function applyBrandColor(role, value) {
+  const hex = value?.toLowerCase()
+  const isDefault = hex === UPSTREAM_COLORS[role] || (role === 'header' && hex === '#000')
+  const color = isDefault ? `var(--nord-${role})` : value
+  setCssVar(role, userStore.getAccessibleColor(role, color))
 }
 
 function isAdminArea() {
@@ -237,19 +247,19 @@ async function applyTheme() {
 
   // -> CSS Vars
   const brand = isAdminArea()
-    ? ADMIN_COLORS
+    ? UPSTREAM_COLORS
     : {
         primary: siteStore.theme.colorPrimary,
         secondary: siteStore.theme.colorSecondary,
         accent: siteStore.theme.colorAccent
       }
-  setCssVar('primary', userStore.getAccessibleColor('primary', brand.primary))
-  setCssVar('secondary', userStore.getAccessibleColor('secondary', brand.secondary))
-  setCssVar('accent', userStore.getAccessibleColor('accent', brand.accent))
-  setCssVar('header', userStore.getAccessibleColor('header', siteStore.theme.colorHeader))
-  setCssVar('sidebar', userStore.getAccessibleColor('sidebar', siteStore.theme.colorSidebar))
-  setCssVar('positive', userStore.getAccessibleColor('positive', '#02C39A'))
-  setCssVar('negative', userStore.getAccessibleColor('negative', '#f03a47'))
+  applyBrandColor('primary', brand.primary)
+  applyBrandColor('secondary', brand.secondary)
+  applyBrandColor('accent', brand.accent)
+  applyBrandColor('header', siteStore.theme.colorHeader)
+  applyBrandColor('sidebar', siteStore.theme.colorSidebar)
+  setCssVar('positive', userStore.getAccessibleColor('positive', 'var(--nord-positive)'))
+  setCssVar('negative', userStore.getAccessibleColor('negative', 'var(--nord-negative)'))
 
   // -> Highlight.js Theme
   await applyCodeBlocksTheme()
@@ -288,16 +298,12 @@ function applyCssOverride() {
   document.head.appendChild(styleEl)
 }
 
-/**
- * Paint code blocks in the theme chosen under Admin → Theme.
- *
- * The stylesheet is wrapped in `.page-contents { ... }` and applied through CSS nesting, for two
- * reasons: a highlight.js theme is written as bare `.hljs*` rules that would otherwise reach every
- * code sample in the interface, and nesting lifts its selectors to the same weight as the fallback
- * palette in `_page-contents.scss` -- so this one wins on being applied later, which is exactly the
- * relationship wanted. With no theme chosen, nothing is injected and that fallback is what shows.
- */
+// Track the current theme while its stylesheet loads.
+let codeBlocksThemeRequest = 0
+
+/** Apply a chosen theme to page code blocks. The admin preview applies its own selection. */
 async function applyCodeBlocksTheme() {
+  const request = ++codeBlocksThemeRequest
   document.querySelector('#hljs-theme')?.remove()
 
   // -> A colour-vision-deficient palette cannot be honoured per theme, so it takes a neutral one
@@ -307,15 +313,21 @@ async function applyCodeBlocksTheme() {
   }
 
   const css = await loadCodeBlocksTheme(desiredHljsTheme)
+  if (request !== codeBlocksThemeRequest) {
+    return
+  }
   if (css === null) {
     // -> A name the admin area offers that highlight.js does not ship; the fallback palette stands in
     console.warn(`Unknown code blocks theme: ${desiredHljsTheme}`)
     return
   }
+  if (!css) {
+    return
+  }
 
   const styleEl = document.createElement('style')
   styleEl.id = 'hljs-theme'
-  styleEl.textContent = `.page-contents {\n${css}\n}`
+  styleEl.textContent = `.page-contents:where(:not(.admin-theme-code-preview)) {\n${css}\n}`
   document.head.appendChild(styleEl)
 }
 

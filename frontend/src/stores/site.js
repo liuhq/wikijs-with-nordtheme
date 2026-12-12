@@ -251,7 +251,7 @@ export const useSiteStore = defineStore('site', {
       injectBody: '',
       colorPrimary: '#1976D2',
       colorSecondary: '#02C39A',
-      colorAccent: '#f03a47',
+      colorAccent: '#FF9800',
       colorHeader: '#000',
       colorSidebar: '#1976D2',
       codeBlocksTheme: '',

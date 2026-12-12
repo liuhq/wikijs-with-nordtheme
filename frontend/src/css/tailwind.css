@@ -23,6 +23,8 @@
   body {
     font-size: 14px;
     line-height: 1.5;
+    background-color: var(--nord-canvas);
+    color: var(--nord-ink);
     /* Carried over with the size: the app's spacing was tuned against these being on */
     -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
@@ -72,15 +74,15 @@
   keeps runtime theming working. Do not inline these.
 */
 :root {
-  --q-primary: #1976d2;
-  --q-secondary: #02c39a;
-  --q-accent: #f03a47;
-  --q-positive: #02c39a;
-  --q-negative: #f03a47;
-  --q-info: #3e6990;
-  --q-warning: #f99d4d;
-  --q-header: #000;
-  --q-sidebar: #1976d2;
+  --q-primary: var(--nord-primary);
+  --q-secondary: var(--nord-secondary);
+  --q-accent: var(--nord-accent);
+  --q-positive: var(--nord-positive);
+  --q-negative: var(--nord-negative);
+  --q-info: var(--nord-primary);
+  --q-warning: var(--nord-warning);
+  --q-header: var(--nord-header);
+  --q-sidebar: var(--nord-sidebar);
 }
 
 /*
@@ -92,7 +94,8 @@
 */
 body.body--dark,
 .w-dark-surface {
-  --color-cancel: #bdbdbd;
+  --color-cancel: var(--nord4);
+  --color-primary-ink: var(--color-primary-light);
 }
 
 /*
@@ -116,26 +119,23 @@ body.body--dark,
   --color-header: var(--q-header);
   --color-sidebar: var(--q-sidebar);
 
-  /*
-    The brand blue lightened for text on a dark surface: `primary` itself is a mid-tone picked to
-    read on white, and at #1976d2 on `dark-3` it lands around 2.7:1 -- too dim for a heading. Mixing
-    towards white rather than naming a palette blue keeps a re-themed site's own hue.
-  */
-  --color-primary-light: color-mix(in srgb, var(--color-primary) 60%, white);
+  /* The lightened shades keep the site's chosen hue on Polar Night surfaces. */
+  --color-primary-light: color-mix(in srgb, var(--color-primary) 45%, var(--nord6));
+  --color-primary-ink: var(--color-primary);
 
   /*
     A step lighter again, for brand-coloured text that is small AND on a dark surface -- the search
     panel's operator names. `primary-light` is mixed for headings, which carry their contrast partly
     in their weight; the same shade at 12px on black reads as dim rather than as a highlight.
   */
-  --color-primary-lighter: color-mix(in srgb, var(--color-primary) 35%, white);
+  --color-primary-lighter: color-mix(in srgb, var(--color-primary) 32%, var(--nord6));
 
   /*
     The secondary colour at that same step, so the two can be used as a pair the way a gradient needs
     them -- the blog's featured card is drawn in it. Mixed rather than named for the reason above: a
     site that re-themes `--q-secondary` takes its lighter shade with it.
   */
-  --color-secondary-lighter: color-mix(in srgb, var(--color-secondary) 35%, white);
+  --color-secondary-lighter: color-mix(in srgb, var(--color-secondary) 35%, var(--nord6));
 
   /*
     And the sidebar's colour a shade lighter, for the one control that sits INSIDE that column and has
@@ -166,16 +166,16 @@ body.body--dark,
     light bar -- the label at about 2.5:1 against it. A name of its own rather than a step of the grey
     ramp, because no single step is right in both themes.
   */
-  --color-cancel: #616161;
+  --color-cancel: var(--nord3);
 
-  /* -- Wiki.js dark surface ramp (from the old css/_theme.scss) ------------ */
-  --color-dark: #0d1117;
-  --color-dark-1: #343b48;
-  --color-dark-2: #292f39;
-  --color-dark-3: #1e232a;
-  --color-dark-4: #161b22;
-  --color-dark-5: #0d1117;
-  --color-dark-6: #070a0d;
+  /* -- Polar Night surfaces ---------------------------------------------- */
+  --color-dark: var(--nord0);
+  --color-dark-1: var(--nord3);
+  --color-dark-2: var(--nord2);
+  --color-dark-3: var(--nord1);
+  --color-dark-4: var(--nord-dark-panel);
+  --color-dark-5: var(--nord0);
+  --color-dark-6: var(--nord-darkest);
 
   /*
     -- Material palette ---------------------------------------------------
@@ -183,17 +183,17 @@ body.body--dark,
     the accent range (11..14), so these stop at 10. `-6` is the base tone in Material and is what
     the bare name (e.g. `text-red`) maps to, matching Quasar.
   */
-  --color-grey: #9e9e9e;
-  --color-grey-1: #fafafa;
-  --color-grey-2: #f5f5f5;
-  --color-grey-3: #eeeeee;
-  --color-grey-4: #e0e0e0;
-  --color-grey-5: #bdbdbd;
-  --color-grey-6: #9e9e9e;
-  --color-grey-7: #757575;
-  --color-grey-8: #616161;
-  --color-grey-9: #424242;
-  --color-grey-10: #212121;
+  --color-grey: var(--nord-neutral-6);
+  --color-grey-1: var(--nord6);
+  --color-grey-2: var(--nord5);
+  --color-grey-3: var(--nord4);
+  --color-grey-4: var(--nord-neutral-4);
+  --color-grey-5: var(--nord-neutral-5);
+  --color-grey-6: var(--nord-neutral-6);
+  --color-grey-7: var(--nord-neutral-7);
+  --color-grey-8: var(--nord3);
+  --color-grey-9: var(--nord2);
+  --color-grey-10: var(--nord0);
 
   --color-blue-grey: #607d8b;
   --color-blue-grey-1: #eceff1;
@@ -457,14 +457,8 @@ body.body--dark,
     order, which is what makes `bg-*` on a `<w-card>` mean what it says.
   */
   .w-card {
-    background-color: var(--color-white);
-    color: var(--color-black);
-  }
-
-  body.body--dark .w-card,
-  .w-dark-surface .w-card {
-    background-color: var(--color-dark-3);
-    color: var(--color-white);
+    background-color: var(--nord-panel);
+    color: var(--nord-ink);
   }
 
   /*
@@ -478,14 +472,7 @@ body.body--dark,
   */
   .w-item-label--caption,
   .w-item-label--header {
-    color: rgb(0 0 0 / 0.54);
-  }
-
-  body.body--dark .w-item-label--caption,
-  .w-dark-surface .w-item-label--caption,
-  body.body--dark .w-item-label--header,
-  .w-dark-surface .w-item-label--header {
-    color: rgb(255 255 255 / 0.7);
+    color: var(--nord-muted);
   }
 
   /*
@@ -515,18 +502,17 @@ body.body--dark,
     The accent and the error colour are the theme's, mixed rather than written out: `--color-primary`
     is the site's own, and `--color-negative` is swapped for an orange for a reader with a red-green
     colour-vision deficiency (`helpers/accessibility.js`), so a fixed red here would undo that. The
-    mixes reproduce the design's shades of its own blue and red -- the dark focus edge #3D8FE0, the
-    error text #C62828 and #FF8A80, the dark error edge #EF5350.
+    mixes keep the focus edge and error text legible on the field surface.
   */
   .w-field {
-    --w-field-ink: #23262b;
-    --w-field-sub: #5a5e66;
-    --w-field-ph: #6b7079;
+    --w-field-ink: var(--nord0);
+    --w-field-sub: var(--nord3);
+    --w-field-ph: var(--nord-neutral-7);
     --w-field-acc: var(--color-primary);
     --w-field-err: color-mix(in srgb, var(--color-negative) 80%, black);
 
-    --w-field-well: #f8f9fb;
-    --w-field-well-focus: #fff;
+    --w-field-well: var(--nord5);
+    --w-field-well-focus: var(--nord6);
     /*
       The field's edge in each state, named so that an end cap (`.w-field-cap`) can draw the same
       one round itself: 1px at rest and under the pointer, 1.5px focused or invalid.
@@ -552,16 +538,16 @@ body.body--dark,
       0 0 0 1.5px var(--color-negative),
       0 0 0 4.5px color-mix(in srgb, var(--color-negative) 12%, transparent);
 
-    --w-field-dis: #f0f2f5;
+    --w-field-dis: var(--nord4);
     --w-field-dis-sh: inset 0 0 0 1px rgb(24 28 36 / 0.07);
 
     /*
       A raised key: the keycap select's face and a field's end cap (`.w-field-cap`) -- a face lit
       from above, `top1` to `top2`, standing on a 1px skirt over a soft drop.
     */
-    --w-key-top1: #f6f7f9;
-    --w-key-top2: #e9ebef;
-    --w-key-skirt: #b3b7be;
+    --w-key-top1: var(--nord6);
+    --w-key-top2: var(--nord5);
+    --w-key-skirt: var(--nord-neutral-5);
     --w-key-hi: rgb(255 255 255 / 0.95);
     --w-key-seam: rgb(24 28 36 / 0.14);
     --w-key-drop: rgb(24 28 36 / 0.22);
@@ -572,18 +558,18 @@ body.body--dark,
   .w-dark-surface .w-field,
   .w-field.w-dark-surface,
   .w-field.w-field--dark {
-    --w-field-ink: #ecedef;
-    --w-field-sub: #a3a7af;
-    --w-field-ph: #8a9099;
+    --w-field-ink: var(--nord6);
+    --w-field-sub: var(--nord4);
+    --w-field-ph: var(--nord-neutral-5);
     /* -> `primary` is picked to read on white; on a dark field it needs the lightened mix */
     --w-field-acc: var(--color-primary-light);
     --w-field-err: color-mix(in srgb, var(--color-negative) 55%, white);
 
-    --w-field-well: #161a1f;
-    --w-field-well-focus: #13161a;
+    --w-field-well: var(--nord0);
+    --w-field-well-focus: var(--nord-darkest);
     --w-field-edge: rgb(0 0 0 / 0.45);
     --w-field-edge-hover: rgb(255 255 255 / 0.08);
-    --w-field-edge-focus: color-mix(in srgb, var(--color-primary) 85%, white);
+    --w-field-edge-focus: var(--color-primary-light);
     --w-field-edge-err: color-mix(in srgb, var(--color-negative) 85%, white);
     --w-field-well-sh:
       inset 0 0 0 1px var(--w-field-edge), inset 0 2px 4px rgb(0 0 0 / 0.45),
@@ -601,13 +587,12 @@ body.body--dark,
       0 0 0 1.5px color-mix(in srgb, var(--color-negative) 85%, white),
       0 0 0 4.5px color-mix(in srgb, var(--color-negative) 22%, transparent);
 
-    --w-field-dis: #1b1f25;
+    --w-field-dis: var(--nord-dark-panel);
     --w-field-dis-sh: inset 0 0 0 1px rgb(255 255 255 / 0.05);
 
-    --w-key-top1: #3a3d44;
-    --w-key-top2: #2b2e33;
-    /* -> WBtnToggle's lifted skirt rather than the design's #050607, so every kind of cap agrees */
-    --w-key-skirt: #141619;
+    --w-key-top1: var(--nord2);
+    --w-key-top2: var(--nord1);
+    --w-key-skirt: var(--nord-darkest);
     --w-key-hi: rgb(255 255 255 / 0.12);
     --w-key-seam: rgb(0 0 0 / 0.6);
     --w-key-drop: rgb(0 0 0 / 0.65);

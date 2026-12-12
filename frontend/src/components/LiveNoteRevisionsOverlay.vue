@@ -129,6 +129,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } 
 import { useI18n } from 'vue-i18n'
 
 import * as monaco from 'monaco-editor'
+import { useMonacoTheme } from '@/composables/monacoTheme'
 
 import { confirm } from '@/composables/dialog'
 import { notify } from '@/composables/notify'
@@ -156,6 +157,7 @@ const userStore = useUserStore()
 // I18N
 
 const { t } = useI18n()
+const monacoTheme = useMonacoTheme()
 
 // DATA
 
@@ -241,18 +243,6 @@ async function mountEditor() {
   if (diffEditor || !diffEl.value) {
     return
   }
-  // -> The markdown editor's theme, which is defined by that component and may be defined again here
-  monaco.editor.defineTheme('wikijs', {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [],
-    colors: {
-      'editor.background': '#070a0d',
-      'editor.lineHighlightBackground': '#0d1117',
-      'editorLineNumber.foreground': '#546e7a',
-      'editorGutter.background': '#0d1117'
-    }
-  })
   diffEditor = monaco.editor.createDiffEditor(diffEl.value, {
     automaticLayout: true,
     fontSize: 14,
@@ -260,7 +250,7 @@ async function mountEditor() {
     originalEditable: false,
     readOnly: true,
     scrollBeyondLastLine: false,
-    theme: 'wikijs',
+    theme: monacoTheme.value,
     wordWrap: 'on'
   })
 }

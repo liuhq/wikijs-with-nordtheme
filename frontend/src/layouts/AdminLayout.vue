@@ -1,6 +1,6 @@
 <template>
   <w-layout class="admin">
-    <w-header class="bg-black text-white">
+    <w-header class="bg-dark-6 text-white">
       <div class="flex flex-nowrap">
         <w-toolbar style="height: 64px">
           <w-btn dense flat to="/">

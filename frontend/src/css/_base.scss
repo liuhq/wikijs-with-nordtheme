@@ -1,6 +1,38 @@
 @use 'sass:color';
+@use 'nord';
 @use 'palette';
 @use 'theme';
+
+:root {
+  @include nord.properties;
+
+  --nord-neutral-4: #{palette.$grey-4};
+  --nord-neutral-5: #{palette.$grey-5};
+  --nord-neutral-6: #{palette.$grey-6};
+  --nord-neutral-7: #{palette.$grey-7};
+
+  --nord-canvas: var(--nord6);
+  --nord-panel: color-mix(in srgb, var(--nord6) 55%, white);
+  --nord-well: var(--nord5);
+  --nord-ink: var(--nord0);
+  --nord-muted: var(--nord3);
+  --nord-selection: color-mix(in srgb, var(--nord8) 60%, var(--nord6));
+}
+
+body.body--dark,
+.w-dark-surface {
+  --nord-canvas: var(--nord0);
+  --nord-panel: var(--nord1);
+  --nord-well: var(--nord-darkest);
+  --nord-ink: var(--nord6);
+  --nord-muted: var(--nord4);
+  --nord-selection: var(--nord2);
+}
+
+::selection {
+  background-color: var(--nord-selection);
+  color: var(--nord-ink);
+}
 
 // app global css in SCSS form
 // ------------------------------------------------------------------
@@ -8,8 +40,12 @@
 // ------------------------------------------------------------------
 
 html {
-  --scrollbarBG: #ccc;
-  --thumbBG: #999;
+  --scrollbarBG: var(--nord5);
+  --thumbBG: var(--nord-neutral-6);
+}
+body.body--dark {
+  --scrollbarBG: var(--nord0);
+  --thumbBG: var(--nord3);
 }
 body::-webkit-scrollbar {
   width: 7px;
@@ -44,39 +80,32 @@ body::-webkit-scrollbar-thumb {
 // THEME COLORS
 // ------------------------------------------------------------------
 
-:root {
-  --q-header: #000;
-  --q-sidebar: #1976d2;
-}
-
 .header,
 .bg-header {
-  background: #000;
   background: var(--q-header);
 }
 .sidebar,
 .bg-sidebar {
-  background: #1976d2;
   background: var(--q-sidebar);
 }
 
 .bg-dark-6 {
-  background-color: #070a0d;
+  background-color: var(--color-dark-6);
 }
 .bg-dark-5 {
-  background-color: #0d1117;
+  background-color: var(--color-dark-5);
 }
 .bg-dark-4 {
-  background-color: #161b22;
+  background-color: var(--color-dark-4);
 }
 .bg-dark-3 {
-  background-color: #1e232a;
+  background-color: var(--color-dark-3);
 }
 .bg-dark-2 {
-  background-color: #292f39;
+  background-color: var(--color-dark-2);
 }
 .bg-dark-1 {
-  background-color: #343b48;
+  background-color: var(--color-dark-1);
 }
 
 // ------------------------------------------------------------------

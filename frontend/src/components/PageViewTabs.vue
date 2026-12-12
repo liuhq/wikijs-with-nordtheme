@@ -381,12 +381,12 @@ function onKeydown(ev) {
     background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.06) 0%, transparent 100%);
 
     @at-root .body--light & {
-      background-color: #fff;
-      color: $grey-9;
+      background-color: var(--nord6);
+      color: var(--nord0);
     }
     @at-root .body--dark & {
-      background-color: $dark-6;
-      color: #fff;
+      background-color: var(--nord0);
+      color: var(--nord6);
       /* -> Harder, because a soft black on a dark strip is nothing at all */
       box-shadow: 0 -2px 6px rgb(0 0 0 / 0.4);
     }

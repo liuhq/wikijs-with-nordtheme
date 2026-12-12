@@ -1,0 +1,86 @@
+@use 'sass:color';
+@use 'sass:map';
+
+// Nord palette and color roles from https://www.nordtheme.com/docs/colors-and-palettes/
+$colors: (
+  nord0: #2e3440,
+  nord1: #3b4252,
+  nord2: #434c5e,
+  nord3: #4c566a,
+  nord4: #d8dee9,
+  nord5: #e5e9f0,
+  nord6: #eceff4,
+  nord7: #8fbcbb,
+  nord8: #88c0d0,
+  nord9: #81a1c1,
+  nord10: #5e81ac,
+  nord11: #bf616a,
+  nord12: #d08770,
+  nord13: #ebcb8b,
+  nord14: #a3be8c,
+  nord15: #b48ead
+);
+
+// Deeper accents keep small text readable on Snow Storm and white labels readable on filled controls.
+$primary: #4c698b;
+$secondary: #3f6d6c;
+$accent: #785472;
+$positive: #4d693b;
+$negative: #9f414d;
+$warning: #896233;
+
+$darkest: color.mix(map.get($colors, nord0), black, 82%);
+$dark-panel: color.mix(map.get($colors, nord0), map.get($colors, nord1), 58%);
+
+@mixin properties {
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+
+  --nord-primary: #{$primary};
+  --nord-secondary: #{$secondary};
+  --nord-accent: #{$accent};
+  --nord-positive: #{$positive};
+  --nord-negative: #{$negative};
+  --nord-warning: #{$warning};
+  --nord-header: var(--nord0);
+  --nord-sidebar: var(--nord1);
+  --nord-darkest: #{$darkest};
+  --nord-dark-panel: #{$dark-panel};
+}
+
+@mixin code-light {
+  --nord-code-surface: var(--nord5);
+  --nord-code-gutter: var(--nord4);
+  --nord-code-selection: var(--nord4);
+  --nord-code-ink: var(--nord0);
+  --nord-code-comment: var(--nord3);
+  --nord-code-keyword: var(--nord-primary);
+  --nord-code-string: var(--nord-positive);
+  --nord-code-number: var(--nord-accent);
+  --nord-code-title: #345b78;
+  --nord-code-type: var(--nord-secondary);
+  --nord-code-attr: var(--nord2);
+  --nord-code-meta: #795529;
+  --nord-code-regexp: var(--nord-code-meta);
+  --nord-code-addition: var(--nord-positive);
+  --nord-code-deletion: var(--nord-negative);
+}
+
+@mixin code-dark {
+  --nord-code-surface: var(--nord1);
+  --nord-code-gutter: var(--nord-dark-panel);
+  --nord-code-selection: var(--nord2);
+  --nord-code-ink: var(--nord6);
+  --nord-code-comment: var(--nord-neutral-5);
+  --nord-code-keyword: color-mix(in srgb, var(--nord9) 74%, var(--nord6));
+  --nord-code-string: var(--nord14);
+  --nord-code-number: color-mix(in srgb, var(--nord15) 65%, var(--nord6));
+  --nord-code-title: var(--nord8);
+  --nord-code-type: var(--nord7);
+  --nord-code-attr: var(--nord4);
+  --nord-code-meta: color-mix(in srgb, var(--nord10) 45%, var(--nord6));
+  --nord-code-regexp: var(--nord13);
+  --nord-code-addition: var(--nord14);
+  --nord-code-deletion: color-mix(in srgb, var(--nord11) 40%, var(--nord6));
+}

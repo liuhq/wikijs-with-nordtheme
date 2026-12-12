@@ -632,12 +632,7 @@ onBeforeUnmount(() => {
     text-align: center;
     padding: 1rem;
 
-    @at-root .body--light & {
-      background-color: #fff;
-    }
-    @at-root .body--dark & {
-      background-color: $dark-5;
-    }
+    background-color: var(--nord-canvas);
   }
 }
 </style>

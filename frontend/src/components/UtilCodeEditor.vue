@@ -283,18 +283,23 @@ defineExpose({
 </script>
 
 <style lang="scss">
+@use '@/css/nord';
+
 /*
   Unscoped, but every selector is under `.util-code-editor`. The highlighted markup arrives through
   `v-html` and so carries no scope attribute, which a scoped rule could only reach through `:deep()`
   on every line of the palette below.
 */
 .util-code-editor {
+  @include nord.code-light;
+
+  --util-code-editor-gutter-rule: rgb(46 52 64 / 0.16);
   position: relative;
   overflow: hidden;
   border-radius: 5px;
   /* -> A ruled frame, lit in the primary colour while focused */
   border: 1px solid rgb(0 0 0 / 0.24);
-  background-color: #fff;
+  background-color: var(--nord-code-surface);
   transition: border-color 0.36s cubic-bezier(0.4, 0, 0.2, 1);
   /*
     The text metrics live here as well as on the layers, for the `ch` in the gutter width: `ch` is
@@ -310,10 +315,10 @@ defineExpose({
   */
   background-image: linear-gradient(
     to right,
-    #f6f8fa 0,
-    #f6f8fa var(--util-code-editor-gutter),
-    rgb(0 0 0 / 0.09) var(--util-code-editor-gutter),
-    rgb(0 0 0 / 0.09) calc(var(--util-code-editor-gutter) + 1px),
+    var(--nord-code-gutter) 0,
+    var(--nord-code-gutter) var(--util-code-editor-gutter),
+    var(--util-code-editor-gutter-rule) var(--util-code-editor-gutter),
+    var(--util-code-editor-gutter-rule) calc(var(--util-code-editor-gutter) + 1px),
     transparent calc(var(--util-code-editor-gutter) + 1px)
   );
 
@@ -357,7 +362,7 @@ defineExpose({
   overflow: hidden;
   /* -> Clicks belong to the textarea underneath, including the click that places the caret */
   pointer-events: none;
-  color: #24292f;
+  color: var(--nord-code-ink);
 }
 
 /*
@@ -390,7 +395,7 @@ defineExpose({
       the offset is constant while the gutter grows in `ch`, the gap holds at any number of digits.
     */
     right: calc(100% + 18px);
-    color: rgb(0 0 0 / 0.38);
+    color: var(--nord-code-comment);
   }
 }
 
@@ -401,22 +406,21 @@ defineExpose({
   background-color: transparent;
   /* -> The text is read off the layer below; only the caret and the selection band come from here */
   color: transparent;
-  caret-color: #24292f;
+  caret-color: var(--nord-code-ink);
 
   &::selection {
-    background-color: rgb(25 118 210 / 0.28);
+    background-color: var(--nord-code-selection);
+    color: transparent;
   }
 }
 
 /*
-  Token palette. Two flat sets keyed off `body--dark` rather than a per-theme stylesheet: switching
-  appearance is then a class on <body>, which is what lets the three editors on admin/theme recolour
-  the instant the dark-mode toggle on that same page is thrown -- no fetch, no re-init, no JS.
+  The token colors update with the same surface palette as the caret and the gutter.
 */
 .util-code-editor {
   .hljs-comment,
   .hljs-quote {
-    color: #6a737d;
+    color: var(--nord-code-comment);
     font-style: italic;
   }
   .hljs-keyword,
@@ -424,43 +428,52 @@ defineExpose({
   .hljs-literal,
   .hljs-doctag,
   .hljs-formula {
-    color: #d73a49;
+    color: var(--nord-code-keyword);
   }
-  .hljs-string,
+  .hljs-string {
+    color: var(--nord-code-string);
+  }
   .hljs-regexp,
-  .hljs-addition,
-  .hljs-selector-attr,
-  .hljs-selector-pseudo {
-    color: #032f62;
+  .hljs-char.escape_ {
+    color: var(--nord-code-regexp);
   }
-  .hljs-number,
+  .hljs-addition {
+    color: var(--nord-code-addition);
+  }
   .hljs-variable,
   .hljs-template-variable,
-  .hljs-symbol,
-  .hljs-bullet,
   .hljs-attr,
+  .hljs-selector-attr,
+  .hljs-selector-pseudo {
+    color: var(--nord-code-attr);
+  }
+  .hljs-number,
+  .hljs-symbol,
+  .hljs-bullet {
+    color: var(--nord-code-number);
+  }
   .hljs-meta {
-    color: #005cc5;
+    color: var(--nord-code-meta);
   }
   .hljs-title,
   .hljs-section,
   .hljs-selector-id,
   .hljs-selector-class {
-    color: #6f42c1;
+    color: var(--nord-code-title);
   }
   .hljs-built_in,
   .hljs-type,
   .hljs-attribute,
   .hljs-property,
   .hljs-params {
-    color: #e36209;
+    color: var(--nord-code-type);
   }
   .hljs-name,
   .hljs-tag {
-    color: #22863a;
+    color: var(--nord-code-keyword);
   }
   .hljs-deletion {
-    color: #b31d28;
+    color: var(--nord-code-deletion);
   }
   .hljs-emphasis {
     font-style: italic;
@@ -470,99 +483,16 @@ defineExpose({
   }
 }
 
-/*
-  The dark appearance, as a mixin because two different things ask for it: the interface being in
-  dark mode, and the `dark` prop asking for a dark field regardless. Everything is written relative
-  to the root element -- the layers and the gutter numbers are its descendants -- so that one body
-  serves both selectors below.
-*/
-@mixin util-code-editor-dark {
+body.body--dark .util-code-editor,
+.w-dark-surface .util-code-editor,
+.util-code-editor.util-code-editor--dark {
+  @include nord.code-dark;
+
+  --util-code-editor-gutter-rule: rgb(216 222 233 / 0.16);
   border-color: rgb(255 255 255 / 0.3);
-  background-color: $dark-5;
-  background-image: linear-gradient(
-    to right,
-    $dark-4 0,
-    $dark-4 var(--util-code-editor-gutter),
-    rgb(255 255 255 / 0.12) var(--util-code-editor-gutter),
-    rgb(255 255 255 / 0.12) calc(var(--util-code-editor-gutter) + 1px),
-    transparent calc(var(--util-code-editor-gutter) + 1px)
-  );
 
   &:focus-within {
-    border-color: var(--color-primary);
+    border-color: var(--color-primary-light);
   }
-
-  .util-code-editor-view {
-    color: #e6edf3;
-  }
-
-  .util-code-editor-line::before {
-    color: rgb(255 255 255 / 0.34);
-  }
-
-  .util-code-editor-input {
-    caret-color: #e6edf3;
-  }
-
-  .hljs-comment,
-  .hljs-quote {
-    color: #8b949e;
-  }
-  .hljs-keyword,
-  .hljs-selector-tag,
-  .hljs-literal,
-  .hljs-doctag,
-  .hljs-formula {
-    color: #ff7b72;
-  }
-  .hljs-string,
-  .hljs-regexp,
-  .hljs-addition,
-  .hljs-selector-attr,
-  .hljs-selector-pseudo {
-    color: #a5d6ff;
-  }
-  .hljs-number,
-  .hljs-variable,
-  .hljs-template-variable,
-  .hljs-symbol,
-  .hljs-bullet,
-  .hljs-attr,
-  .hljs-meta {
-    color: #79c0ff;
-  }
-  .hljs-title,
-  .hljs-section,
-  .hljs-selector-id,
-  .hljs-selector-class {
-    color: #d2a8ff;
-  }
-  .hljs-built_in,
-  .hljs-type,
-  .hljs-attribute,
-  .hljs-property,
-  .hljs-params {
-    color: #ffa657;
-  }
-  .hljs-name,
-  .hljs-tag {
-    color: #7ee787;
-  }
-  .hljs-deletion {
-    color: #ffa198;
-  }
-}
-
-body.body--dark .util-code-editor {
-  @include util-code-editor-dark;
-}
-
-/*
-  -> Both classes, not just the modifier: the light palette above is `.util-code-editor .hljs-*`, two
-     classes, so a single-class modifier would tie with it and be settled by which rule the bundler
-     emitted last. Naming the root twice puts this one ahead on specificity rather than on luck.
-*/
-.util-code-editor.util-code-editor--dark {
-  @include util-code-editor-dark;
 }
 </style>

@@ -272,6 +272,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import * as monaco from 'monaco-editor'
+import { useMonacoTheme } from '@/composables/monacoTheme'
 import {
   renderVersionSource,
   saveVersionSource,
@@ -312,6 +313,7 @@ const router = useRouter()
 // I18N
 
 const { t } = useI18n()
+const monacoTheme = useMonacoTheme()
 
 // DATA
 
@@ -680,19 +682,6 @@ async function mountEditor() {
     return
   }
 
-  // -> The markdown editor's theme, defined again here because that component may never have mounted
-  monaco.editor.defineTheme('wikijs', {
-    base: 'vs-dark',
-    inherit: true,
-    rules: [],
-    colors: {
-      'editor.background': '#070a0d',
-      'editor.lineHighlightBackground': '#0d1117',
-      'editorLineNumber.foreground': '#546e7a',
-      'editorGutter.background': '#0d1117'
-    }
-  })
-
   diffEditor = monaco.editor.createDiffEditor(diffEl.value, {
     automaticLayout: true,
     fontSize: 14,
@@ -703,7 +692,7 @@ async function mountEditor() {
     // -> A reader, not an editor. Restoring a version is its own action, and is not implemented yet.
     readOnly: true,
     scrollBeyondLastLine: false,
-    theme: 'wikijs',
+    theme: monacoTheme.value,
     wordWrap: 'on'
   })
 }

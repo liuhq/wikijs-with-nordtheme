@@ -189,14 +189,14 @@
         inset-inline: max(0px, calc((100% - $content-centered-max-width - 2 * $sheet-margin) / 2));
 
         @at-root .body--light & {
-          background-color: #fff;
+          background-color: var(--nord-canvas);
           box-shadow:
             0 1px 3px rgb(0 0 0 / 0.12),
             0 1px 2px rgb(0 0 0 / 0.08);
         }
         // -> A shadow does not read against a desk this dark, so the edge is a line instead
         @at-root .body--dark & {
-          background-color: $dark;
+          background-color: var(--nord-canvas);
           box-shadow: 0 0 0 1px $dark-3;
         }
       }
@@ -648,54 +648,42 @@
   color: $primary;
 }
 
-/*
-  The alert kinds offered in the toolbar menu, each in the colour its admonition is drawn in.
-
-  The five hues are copied from `_page-contents.scss` rather than read from it, and the copy is
-  deliberate. They are declared there as custom properties ON `.page-contents`, and `WMenu` teleports
-  its content to `<body>`, where nothing of that element is in scope -- so `var(--content-info)` would
-  resolve to nothing here. Putting `page-contents` on the menu instead would bring the whole content
-  typography with it, since it sets `font-size`, `color` and `line-height` on itself, and a menu is not
-  an article. So these are two places holding one set of values, and they have to be kept in step:
-  `--content-info` and its four siblings are the source, in both themes.
-
-  The dark variants still reach the menu even though it is teleported, because `body--dark` is a class
-  on `<body>` itself -- which IS an ancestor of the teleport target.
-*/
+/* The alert menu is teleported to the body, where the shared Nord colors are in scope. */
 .visual-alert-choice {
   &--note {
-    color: #1867c0;
+    color: var(--nord-primary);
   }
   &--tip {
-    color: #0f7b53;
+    color: var(--nord-positive);
   }
   &--important {
-    color: #6f42c1;
+    color: var(--nord-accent);
   }
   &--warning {
-    color: #a35a00;
+    color: var(--nord-warning);
   }
   &--caution {
-    color: #c02636;
+    color: var(--nord-negative);
   }
 }
 
-.body--dark {
+.body--dark,
+.w-dark-surface {
   .visual-alert-choice {
     &--note {
-      color: #6ab0ff;
+      color: var(--nord8);
     }
     &--tip {
-      color: #4ecf9a;
+      color: var(--nord14);
     }
     &--important {
-      color: #c4a7ff;
+      color: var(--nord15);
     }
     &--warning {
-      color: #f3b661;
+      color: var(--nord13);
     }
     &--caution {
-      color: #ff8b8b;
+      color: color-mix(in srgb, var(--nord11) 62%, var(--nord6));
     }
   }
 }
@@ -922,11 +910,8 @@
     margin: 0;
     padding: 0.75rem;
     overflow-x: auto;
-    background-color: $grey-1;
-
-    .body--dark & {
-      background-color: $grey-10;
-    }
+    background-color: var(--content-surface-code, var(--nord-well));
+    color: var(--content-ink, var(--nord-ink));
   }
 
   code {

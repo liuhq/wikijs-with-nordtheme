@@ -145,12 +145,12 @@ $toc-overlay-max: 749.98px;
     dark mode was the document's black.
   */
   @at-root .body--light & {
-    color: var(--color-black);
+    color: var(--nord0);
   }
   @at-root .body--dark & {
     background: linear-gradient(to bottom, $dark-3 0%, $dark-4 100%) border-box;
     --page-breadcrumbs-rule: #{$dark-3};
-    color: var(--color-white);
+    color: var(--nord6);
   }
 
   /*
@@ -343,7 +343,7 @@ $toc-overlay-max: 749.98px;
     background:
       var(--page-header-glow) border-box,
       linear-gradient(to bottom, $grey-2 0%, $grey-1 100%) border-box;
-    --page-header-rule: #fff;
+    --page-header-rule: var(--nord6);
     --page-header-underline: #{$grey-4};
 
     &::before {
@@ -383,18 +383,18 @@ $toc-overlay-max: 749.98px;
     }
 
     @at-root .body--light & {
-      color: $grey-9;
+      color: var(--nord0);
     }
     @at-root .body--dark & {
-      color: #fff;
+      color: var(--nord6);
     }
   }
   &-subtitle {
     @at-root .body--light & {
-      color: $grey-7;
+      color: var(--nord3);
     }
     @at-root .body--dark & {
-      color: rgba(255, 255, 255, 0.6);
+      color: var(--nord4);
     }
   }
 }
@@ -576,6 +576,10 @@ $toc-overlay-max: 749.98px;
 }
 .page-container-body {
   flex: 1 0 auto;
+
+  @media not print {
+    background-color: var(--nord-canvas);
+  }
 
   /*
     The other half of the padding change each view makes on a phone, where the article column pads by

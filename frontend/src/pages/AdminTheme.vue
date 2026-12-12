@@ -428,7 +428,7 @@ import { useAdminStore } from '@/stores/admin'
 import { useFlagsStore } from '@/stores/flags'
 import { useSiteStore } from '@/stores/site'
 
-import { loadCodeBlocksTheme } from '@/helpers/codeBlocksTheme'
+import { DEFAULT_CODE_BLOCKS_THEME, loadCodeBlocksTheme } from '@/helpers/codeBlocksTheme'
 
 import { toMerged } from 'es-toolkit/object'
 import { startCase } from 'es-toolkit/string'
@@ -475,7 +475,7 @@ function defaultConfig() {
     colorAccent: '#FF9800',
     colorHeader: '#000000',
     colorSidebar: '#1976D2',
-    codeBlocksTheme: 'github-dark',
+    codeBlocksTheme: DEFAULT_CODE_BLOCKS_THEME,
     contentWidth: 'full',
     sidebarPosition: 'left',
     tocPosition: 'right',
@@ -721,7 +721,6 @@ const codeThemes = [
   { label: 'Felipec', value: 'felipec' },
   { label: 'Foundation', value: 'foundation' },
   { label: 'Github', value: 'github' },
-  { label: 'Github Dark', value: 'github-dark' },
   { label: 'Github Dark Dimmed', value: 'github-dark-dimmed' },
   { label: 'Gml', value: 'gml' },
   { label: 'Googlecode', value: 'googlecode' },
@@ -745,7 +744,8 @@ const codeThemes = [
   { label: 'Night Owl', value: 'night-owl' },
   { label: 'Nnfx Dark', value: 'nnfx-dark' },
   { label: 'Nnfx Light', value: 'nnfx-light' },
-  { label: 'Nord', value: 'nord' },
+  { label: 'Nord / Nord Light', value: DEFAULT_CODE_BLOCKS_THEME },
+  { label: 'Nord (fixed dark)', value: 'nord' },
   { label: 'Obsidian', value: 'obsidian' },
   { label: 'Panda Syntax Dark', value: 'panda-syntax-dark' },
   { label: 'Panda Syntax Light', value: 'panda-syntax-light' },
@@ -868,7 +868,7 @@ function resetFonts() {
 }
 
 function resetCodeBlocks() {
-  state.config.codeBlocksTheme = 'github-dark'
+  state.config.codeBlocksTheme = DEFAULT_CODE_BLOCKS_THEME
 }
 
 async function load() {
