@@ -48,3 +48,6 @@ test-results/
 !/server/locales/en.json
 
 cloudflared.deb
+
+.envrc
+.direnv
