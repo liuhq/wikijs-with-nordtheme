@@ -1,3 +1,7 @@
+> [!NOTE]
+> This Nord-themed fork of Wiki.js follows upstream releases and limits its changes to appearance.
+> Please report functional bugs using the [upstream Wiki.js bug report form](https://github.com/requarks/wiki/issues/new?template=1-report-a-bug.yml).
+
 <div align="center">
 
 <picture>
