@@ -533,25 +533,13 @@ body.body--dark,
     --w-field-err-sh:
       inset 0 0 0 1.5px var(--w-field-edge-err), inset 0 2px 3px rgb(24 28 36 / 0.08),
       0 0 0 4px color-mix(in srgb, var(--color-negative) 12%, transparent);
-    /* -> The same error edge and halo, drawn outside a raised control rather than in a well */
-    --w-field-err-ring:
-      0 0 0 1.5px var(--color-negative),
-      0 0 0 4.5px color-mix(in srgb, var(--color-negative) 12%, transparent);
-
     --w-field-dis: var(--nord4);
     --w-field-dis-sh: inset 0 0 0 1px rgb(24 28 36 / 0.07);
 
-    /*
-      A raised key: the keycap select's face and a field's end cap (`.w-field-cap`) -- a face lit
-      from above, `top1` to `top2`, standing on a 1px skirt over a soft drop.
-    */
-    --w-key-top1: var(--nord6);
-    --w-key-top2: var(--nord5);
-    --w-key-skirt: var(--nord-neutral-5);
-    --w-key-hi: rgb(255 255 255 / 0.95);
-    --w-key-seam: rgb(24 28 36 / 0.14);
-    --w-key-drop: rgb(24 28 36 / 0.22);
-    --w-key-hover: 1.035;
+    --w-field-control: var(--nord6);
+    --w-field-control-border: color-mix(in srgb, var(--w-field-ink) 55%, var(--w-field-control));
+    --w-field-control-hover: color-mix(in srgb, var(--w-field-ink) 8%, var(--w-field-control));
+    --w-field-control-pressed: color-mix(in srgb, var(--w-field-acc) 18%, var(--w-field-control));
   }
 
   body.body--dark .w-field,
@@ -583,20 +571,10 @@ body.body--dark,
     --w-field-err-sh:
       inset 0 0 0 1.5px var(--w-field-edge-err), inset 0 2px 4px rgb(0 0 0 / 0.4),
       0 0 0 4px color-mix(in srgb, var(--color-negative) 22%, transparent);
-    --w-field-err-ring:
-      0 0 0 1.5px color-mix(in srgb, var(--color-negative) 85%, white),
-      0 0 0 4.5px color-mix(in srgb, var(--color-negative) 22%, transparent);
-
     --w-field-dis: var(--nord-dark-panel);
     --w-field-dis-sh: inset 0 0 0 1px rgb(255 255 255 / 0.05);
 
-    --w-key-top1: var(--nord2);
-    --w-key-top2: var(--nord1);
-    --w-key-skirt: var(--nord-darkest);
-    --w-key-hi: rgb(255 255 255 / 0.12);
-    --w-key-seam: rgb(0 0 0 / 0.6);
-    --w-key-drop: rgb(0 0 0 / 0.65);
-    --w-key-hover: 1.14;
+    --w-field-control: var(--nord1);
   }
 
   /* -> Above the control, 4px over it: the design's 8px read as a label floating free of its field */
@@ -764,29 +742,9 @@ body.body--dark,
     color: var(--w-field-sub);
   }
 
-  /*
-    A field's end cap (WFieldCap): a key that IS the trailing end of the well -- full height, out to
-    the well's edge through its 12px of padding, rounded on the well's own corners -- so that the action
-    reads as a button belonging to the field rather than an icon lying in it among the value.
-
-    Raised only within the field's own outline. A skirt or a drop beneath it, as the keycap select
-    has, stood a pixel proud of the field's bottom edge and made the key look dropped out of line with
-    it. So the lift is all inside: the face lit from above, a highlight under its top edge and a darker
-    line over its bottom one. Pressing it pushes the face in rather than moving the key.
-
-    It draws the field's own edge -- top, right and bottom, in whichever state the field is in -- so
-    the outline runs on unbroken round field and key, and a 1px divider at rest on its left, where it
-    meets the value. `--w-field-cap-edge` and `--w-field-cap-edge-w` are that edge, set per state below.
-
-    Qualified with the well, as the input is: the button is also `.w-unstyled`, which zeroes padding
-    and the background from later in this same layer.
-  */
+  /* The end cap shares the field's outline and takes its hover and press fills from the field palette. */
   .w-field-well .w-field-cap {
     --w-field-cap-edge: var(--w-field-edge);
-    --w-field-cap-edge-w: 1px;
-    --w-field-cap-face:
-      inset 0 calc(var(--w-field-cap-edge-w) + 1px) 0 var(--w-key-hi),
-      inset 0 calc(-1 * var(--w-field-cap-edge-w) - 1px) 0 var(--w-key-seam);
 
     flex: none;
     align-self: stretch;
@@ -795,61 +753,51 @@ body.body--dark,
     justify-content: center;
     gap: 6px;
     min-width: 40px;
-    margin-right: -12px;
+    margin-inline-end: -12px;
     padding: 0 12px;
-    border-radius: 0 9px 9px 0;
+    border: 1px solid var(--w-field-cap-edge);
+    border-inline-start-color: color-mix(in srgb, var(--w-field-ink) 23%, transparent);
+    border-start-end-radius: 9px;
+    border-end-end-radius: 9px;
     color: var(--w-field-ink);
+    background-color: var(--w-field-control);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: -0.005em;
     white-space: nowrap;
     cursor: pointer;
-    background: radial-gradient(130% 100% at 50% 0%, var(--w-key-top1) 0%, var(--w-key-top2) 100%);
-    /* -> Listed edge first, so it paints over the face's lines where they meet */
-    box-shadow:
-      inset 0 var(--w-field-cap-edge-w) 0 var(--w-field-cap-edge),
-      inset calc(-1 * var(--w-field-cap-edge-w)) 0 0 var(--w-field-cap-edge),
-      inset 0 calc(-1 * var(--w-field-cap-edge-w)) 0 var(--w-field-cap-edge),
-      inset 1px 0 0 var(--w-field-edge),
-      var(--w-field-cap-face);
     transition:
-      box-shadow 0.15s,
-      filter 0.15s;
+      background-color 0.15s,
+      border-color 0.15s;
   }
 
   .w-field-well--dense .w-field-cap {
     min-width: 36px;
   }
 
-  /* -> The field's edge in its other states, so the outline stays one line round both */
   .w-field-well:hover .w-field-cap {
     --w-field-cap-edge: var(--w-field-edge-hover);
   }
 
   .w-field-well:focus-within .w-field-cap {
     --w-field-cap-edge: var(--w-field-edge-focus);
-    --w-field-cap-edge-w: 1.5px;
   }
 
   .w-field-well.w-field-well--error .w-field-cap {
     --w-field-cap-edge: var(--w-field-edge-err);
-    --w-field-cap-edge-w: 1.5px;
   }
 
   .w-field-well .w-field-cap:not(:disabled):hover {
-    filter: brightness(var(--w-key-hover));
+    background-color: var(--w-field-control-hover);
   }
 
-  /* -> Pushed in: the highlight gives way to a shadow under the top edge */
   .w-field-well .w-field-cap:not(:disabled):active {
-    --w-field-cap-face: inset 0 calc(var(--w-field-cap-edge-w) + 1px) 3px var(--w-key-seam);
-    filter: none;
+    background-color: var(--w-field-control-pressed);
   }
 
   .w-field-well .w-field-cap:focus-visible {
-    z-index: 1;
     outline: 2px solid var(--w-field-acc);
-    outline-offset: 2px;
+    outline-offset: -3px;
   }
 
   .w-field-well .w-field-cap:disabled {
@@ -859,7 +807,7 @@ body.body--dark,
 
   @media (prefers-reduced-motion: reduce) {
     .w-field-well .w-field-cap {
-      transition-duration: 0.01ms;
+      transition: none;
     }
   }
 
@@ -919,56 +867,6 @@ body.body--dark,
   .w-dark-surface .w-hairline,
   .w-hairline--dark {
     --w-hairline-color: rgb(255 255 255 / 0.15);
-  }
-
-  /*
-    The "push" treatment: a ledge along the bottom edge that makes the control read as raised, and
-    collapses as it is pressed while the control drops by the same 2px. Drawn inside the box as a
-    bottom border on an overlay, so it darkens the control's own bottom edge rather than casting
-    anything outside it.
-
-    Shared with the segmented control, which raises each of its segments the same way.
-
-    Content must sit in a positioned child, or this overlay paints over it -- WBtn and WBtnToggle
-    both mark theirs `relative`.
-  */
-  .w-push::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    border-bottom: 3px solid rgb(0 0 0 / 0.15);
-    pointer-events: none;
-    transition: border-bottom-width 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
-  }
-
-  .w-push:active {
-    transform: translateY(2px);
-  }
-
-  .w-push:active::before {
-    border-bottom-width: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .w-push::before {
-      transition-duration: 0.01ms;
-    }
-  }
-
-  /*
-    Material gloss overlay: a highlight over the top half and a shade over the bottom, painted on
-    top of whatever fill the control has. Shared because both the button and the segmented control
-    offer it, and a second copy of the gradient would be a second thing to keep in step.
-  */
-  .w-glossy {
-    background-image: linear-gradient(
-      180deg,
-      hsl(0deg 0% 100% / 30%),
-      hsl(0deg 0% 100% / 0%) 50%,
-      rgb(0 0 0 / 12%) 51%,
-      rgb(0 0 0 / 4%)
-    );
   }
 
   /*

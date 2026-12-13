@@ -2,7 +2,10 @@
   <div
     ref="listEl"
     class="w-tabs flex flex-nowrap items-stretch gap-1 overflow-x-auto rounded-lg"
-    :class="[dense ? `p-0.5` : `p-1`, dark ? `bg-dark-5` : `bg-grey-2 dark:bg-dark-5`]"
+    :class="[
+      dense ? `p-0.5` : `p-1`,
+      dark ? `w-dark-surface bg-dark-5` : `bg-grey-2 dark:bg-dark-5`
+    ]"
     role="tablist"
     @keydown="onKeydown">
     <slot />
@@ -13,9 +16,8 @@
 import { computed, provide, ref } from 'vue'
 
 /**
- * A strip of tabs, drawn as a segmented control: a tinted track holding the tabs, with the active
- * one raised out of it as a light pill (see `WTab`). `WTab` children register through it; the panels
- * are either `WTabPanels` or, where a caller prefers, plain `v-if` on the same model.
+ * A segmented tab strip with a tinted track and a filled selection. `WTab` children register
+ * through it, and panels use the same model through `WTabPanels` or `v-if`.
  *
  * The track fill is a utility rather than a rule in this file's stylesheet, so a caller that puts
  * the strip on a surface of its own -- `PageDataDialog` bands it with `alt-card` -- still overrides

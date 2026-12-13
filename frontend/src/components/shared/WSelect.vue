@@ -7,9 +7,7 @@
     pushed the field past the section and out of the card. The cap does the shrinking, and stretch
     still handles the growing.
   -->
-  <div
-    class="w-select w-field w-select-theme max-w-full min-w-0"
-    :class="dark ? 'w-field--dark' : ''">
+  <div class="w-select w-field max-w-full min-w-0" :class="dark ? 'w-field--dark' : ''">
     <label v-if="label" :for="selectId" class="w-field-label">
       {{ label }}
       <span v-if="required" class="text-negative pe-1" aria-hidden="true">&nbsp;*</span>
@@ -130,7 +128,7 @@
         anchor="bottom left"
         self="top left"
         :offset="[0, 8]"
-        content-class="w-select-menu w-field w-select-theme">
+        content-class="w-select-menu w-field">
         <div
           :id="`${selectId}-listbox`"
           role="listbox"
@@ -168,8 +166,7 @@
               </slot>
             </span>
             <!--
-              A tick as well as the lit cap: colour alone is a weak marker, and a multiple selection
-              lights several caps at once. Inline for the same reason as the chevron above.
+              The tick gives selected options a visible marker alongside their fill.
             -->
             <svg
               v-if="isSelected(opt.value)"
@@ -225,10 +222,8 @@ import WSpinner from './WSpinner.vue'
  * Typing narrows `options` in place with `useInput`. A list too long to hand over whole -- users
  * to search on the server -- is narrowed by the caller instead, with `remoteFilter`.
  *
- * A plain select is a keycap: a raised face on a 1px skirt, sinking a pixel as it is pressed and
- * staying down while its list is open, with its label above it. The list is a raised panel of its
- * own, the selection in it a cap lit in the site's primary colour. A filtering select (`useInput`)
- * is a text field, so it is WInput's recessed well instead (`.w-field-well` in `tailwind.css`).
+ * A plain select uses a button with a visible open state. A filtering select uses the same text
+ * field styles as WInput.
  */
 const props = defineProps({
   modelValue: {
@@ -809,170 +804,62 @@ const controlClasses = computed(() => {
 })
 </script>
 
-<!--
-  Unscoped: the palette has to reach the popup panel, which is WMenu's element rather than one this
-  component renders, so a scoped rule would never match it.
--->
+<!-- The popup is rendered by WMenu and takes its elevation from the menu. -->
 <style>
-/*
-  The option palette, on the popup panel. The keycap surface itself -- face, skirt, edges -- is
-  `--w-key-*` on `.w-field` in `tailwind.css`, shared with WInput's end cap.
-
-  The lit cap -- the selected option -- is the site's primary colour, `--w-select-on`, with its darker
-  face, skirt, inner edge and glow mixed from it rather than written out, as WBtnToggle's keycaps do.
-  The mixes reproduce the design's shades of its blue (#1976D2): the face's lower half #1566B8, the
-  skirt #0D4A87 on a light surface and #08305A on a dark one. Declared on the same element as the
-  mixes that read it, since a custom property that names another resolves where it is declared.
-*/
-.w-select-theme {
-  --w-select-opt-hover: rgb(24 28 36 / 0.05);
-  --w-select-opt-in: rgb(24 28 36 / 0.1);
-
-  --w-select-on: var(--color-primary);
-  --w-select-on-top2: color-mix(in srgb, var(--w-select-on) 87%, black);
-  --w-select-on-skirt: color-mix(in srgb, var(--w-select-on) 64%, black);
-  --w-select-on-edge: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--w-select-on) 33%, black) 35%,
-    transparent
-  );
-  --w-select-on-glow: color-mix(in srgb, var(--w-select-on) 55%, transparent);
-}
-
-/*
-  `--dark` is the `dark` prop, for a field on a surface that is dark in both themes; the panel opened
-  from one is a `.w-dark-surface` itself, since the prop is passed on to WMenu.
-*/
-body.body--dark .w-select-theme,
-.w-dark-surface .w-select-theme,
-.w-select-theme.w-dark-surface,
-.w-select-theme.w-field--dark {
-  --w-select-opt-hover: rgb(0 0 0 / 0.22);
-  --w-select-opt-in: rgb(0 0 0 / 0.4);
-  --w-select-on-skirt: color-mix(in srgb, var(--w-select-on) 42%, black);
-}
-
-/*
-  The popup: a raised panel of the same material as the field, standing on the same skirt. Unlayered,
-  so it outranks the surface, radius and shadow utilities WMenu puts on every panel.
-*/
 .w-select-menu {
   padding: 5px;
   border-radius: 11px;
   color: var(--w-field-ink);
-  background: linear-gradient(180deg, var(--w-key-top1), var(--w-key-top2));
-  box-shadow:
-    inset 0 1px 0 var(--w-key-hi),
-    inset 0 0 0 1px var(--w-key-seam),
-    0 1px 0 var(--w-key-skirt),
-    0 2px 1px var(--w-key-drop),
-    0 10px 20px -10px var(--w-key-drop);
-  transform-origin: top center;
-}
-
-/*
-  Drops into place from the field rather than WMenu's plain scale-in. While it runs the animation
-  outranks the transition's starting values, and Vue waits out the longer of the two, so WMenu's own
-  enter transition needs no switching off. Leaving is still WMenu's fade.
-*/
-.w-select-menu.w-menu-enter-active {
-  animation: w-select-pop 0.16s cubic-bezier(0.3, 0.7, 0.4, 1);
-}
-
-@keyframes w-select-pop {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .w-select-menu.w-menu-enter-active {
-    animation: none;
-  }
+  background-color: var(--w-field-control);
 }
 </style>
 
 <style scoped>
-/*
-  The keycap: a face lit from above (the radial gradient), a bright top edge, and a 1px skirt drawn as
-  a hard shadow, over a soft drop. Pressing sinks it onto its skirt, and it stays down while its list
-  is open. `--w-select-ring` is the error halo, empty until there is an error, so that every state's
-  shadow carries it without restating it.
-*/
 .w-select-trigger {
-  --w-select-ring: 0 0 transparent;
   gap: 10px;
   min-height: 40px;
-  /* -> Vertical padding only matters once chips wrap onto a second line */
   padding: 4px 12px 4px 14px;
+  border: 1px solid var(--w-field-control-border);
   border-radius: 9px;
   color: var(--w-field-ink);
+  background-color: var(--w-field-control);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.005em;
-  background: radial-gradient(130% 100% at 50% 0%, var(--w-key-top1) 0%, var(--w-key-top2) 100%);
-  box-shadow:
-    inset 0 1px 0 var(--w-key-hi),
-    inset 0 -2px 3px rgb(0 0 0 / 0.05),
-    0 1px 0 var(--w-key-skirt),
-    0 2px 1px var(--w-key-drop),
-    0 4px 8px -4px var(--w-key-drop),
-    var(--w-select-ring);
   transition:
-    transform 0.1s cubic-bezier(0.3, 0.7, 0.4, 1),
-    box-shadow 0.1s cubic-bezier(0.3, 0.7, 0.4, 1),
-    filter 0.15s;
+    background-color 0.15s,
+    border-color 0.15s;
 }
 
-/* -> The design's 40px cap, down to the 36px a dense text field stands at beside it */
 .w-select-trigger--dense {
   min-height: 36px;
 }
 
-/*
-  The text field's error edge and halo, since the design draws no error for the select itself --
-  outside the cap rather than inside it, as a raised control has no well to draw in.
-*/
-.w-select-trigger--error {
-  --w-select-ring: var(--w-field-err-ring);
+.w-select-trigger--locked {
+  color: var(--w-field-sub);
+  background-color: var(--w-field-dis);
 }
 
-/* -> Locked (readonly or disabled): a cap that is not the reader's to press neither lights nor sinks */
 .w-select-trigger:not(.w-select-trigger--locked):hover {
-  filter: brightness(var(--w-key-hover));
+  background-color: var(--w-field-control-hover);
 }
 
-.w-select-trigger:not(.w-select-trigger--locked):active {
-  transform: translateY(1px);
-  box-shadow:
-    inset 0 1px 0 var(--w-key-hi),
-    inset 0 -1px 2px rgb(0 0 0 / 0.05),
-    0 0 0 var(--w-key-skirt),
-    0 1px 1px var(--w-key-drop),
-    var(--w-select-ring);
+.w-select-trigger:not(.w-select-trigger--locked):active,
+.w-select-trigger--open:not(.w-select-trigger--locked) {
+  background-color: var(--w-field-control-pressed);
 }
 
-/* -> After `:hover` and `:active` at their specificity, so an open cap neither brightens nor moves */
-.w-select-trigger--open.w-select-trigger:not(.w-select-trigger--locked) {
-  filter: none;
-  transform: translateY(1px);
-  box-shadow:
-    inset 0 1px 0 var(--w-key-hi),
-    inset 0 -1px 2px rgb(0 0 0 / 0.05),
-    0 0 0 var(--w-key-skirt),
-    0 1px 1px var(--w-key-drop),
-    0 2px 6px -3px var(--w-key-drop),
-    var(--w-select-ring);
+.w-select-trigger--open:not(.w-select-trigger--locked, .w-select-trigger--error) {
+  border-color: var(--w-field-acc);
+}
+
+.w-select-trigger--error {
+  border-color: var(--w-field-edge-err);
 }
 
 .w-select-trigger:focus-visible {
-  outline: 2px solid var(--w-select-on);
-  outline-offset: 4px;
+  outline: 2px solid var(--w-field-acc);
+  outline-offset: 2px;
 }
 
 .w-select-placeholder {
@@ -1008,10 +895,6 @@ body.body--dark .w-select-theme,
   gap: 3px;
 }
 
-/*
-  An option is flat on the panel until the pointer or the keyboard cursor is on it, when it sinks into
-  a faint well; the selected one is a cap of its own, lit in the primary colour.
-*/
 .w-select-option {
   display: flex;
   align-items: center;
@@ -1026,9 +909,7 @@ body.body--dark .w-select-theme,
   font-weight: 500;
   text-align: start;
   cursor: pointer;
-  transition:
-    background-color 0.12s,
-    box-shadow 0.12s;
+  transition: background-color 0.12s;
 }
 
 .w-select-option--dense {
@@ -1037,30 +918,17 @@ body.body--dark .w-select-theme,
 }
 
 .w-select-option--active {
-  background-color: var(--w-select-opt-hover);
-  box-shadow: inset 0 1px 2px var(--w-select-opt-in);
+  background-color: var(--w-field-control-hover);
 }
 
-/* -> The design's focus ring on an option; the keyboard cursor is this list's focus */
 .w-select-option--keyboard {
-  outline: 2px solid var(--w-select-on);
-  outline-offset: 1px;
+  outline: 2px solid var(--w-field-acc);
+  outline-offset: -2px;
 }
 
-/* -> After `--active` and above it, so the cursor resting on the selection does not dull it */
 .w-select-option[aria-selected='true'] {
-  color: #fff;
   font-weight: 600;
-  background: radial-gradient(
-    130% 100% at 50% 0%,
-    var(--w-select-on) 0%,
-    var(--w-select-on-top2) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 0 0 1px var(--w-select-on-edge),
-    0 1px 0 var(--w-select-on-skirt),
-    0 0 16px -5px var(--w-select-on-glow);
+  background-color: var(--w-field-control-pressed);
 }
 
 .w-select-tick {

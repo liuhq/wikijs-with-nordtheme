@@ -10,7 +10,7 @@
       v-for="i of max"
       :key="i"
       :ref="(el) => setContainer(el, i)"
-      class="w-rating__icon-container flex h-[1em] items-center justify-center outline-0"
+      class="w-rating__icon-container flex h-[1em] items-center justify-center rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary-ink"
       :class="[editable ? 'cursor-pointer' : '', i > 1 ? 'ms-0.5' : '']"
       role="radio"
       :tabindex="editable ? 0 : -1"
@@ -129,10 +129,7 @@ function iconFor(i) {
 function iconClass(i) {
   const active = isActive(i)
   const exSelected = hovered.value > 0 && props.modelValue >= i && hovered.value < i
-  return [
-    active ? 'opacity-100' : exSelected ? 'opacity-70' : 'opacity-40',
-    hovered.value === i ? 'scale-[1.3]' : ''
-  ]
+  return active ? 'opacity-100' : exSelected ? 'opacity-70' : 'opacity-40'
 }
 
 function set(value) {
@@ -172,11 +169,7 @@ function onKeyup(e, i) {
 .w-rating__icon {
   position: relative;
   color: currentColor;
-  text-shadow:
-    0 1px 3px rgb(0 0 0 / 0.12),
-    0 1px 2px rgb(0 0 0 / 0.24);
   transition:
-    transform 0.2s ease-in,
     opacity 0.2s ease-in,
     color 0.2s ease-in;
 }

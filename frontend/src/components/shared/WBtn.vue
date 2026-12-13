@@ -6,7 +6,7 @@
     :disabled="isLink ? undefined : isDisabled || undefined"
     :aria-disabled="isLink && isDisabled ? 'true' : undefined"
     :aria-busy="loading || undefined"
-    class="w-btn w-unstyled relative inline-flex flex-nowrap items-center justify-center gap-2 align-middle font-medium no-underline outline-offset-2 transition-[background-color,box-shadow,opacity,transform] select-none focus-visible:outline-2"
+    class="w-btn w-unstyled relative inline-flex flex-nowrap items-center justify-center gap-2 align-middle font-medium no-underline outline-offset-2 transition-[background-color,opacity] select-none focus-visible:outline-2 focus-visible:outline-primary-ink motion-reduce:transition-none"
     :class="classes"
     :style="styles"
     @click="onClick">
@@ -36,7 +36,7 @@ import WSpinner from './WSpinner.vue'
 /**
  * Button.
  *
- * Variants mirror the four the app uses: raised (default), `flat`, `unelevated` and `push`.
+ * Buttons use a solid fill by default. `flat` and `outline` leave the surface visible.
  * Content comes from the `label` prop, the default slot, or both. The `append` slot is for something
  * that sits apart from the content, at the far end of a button wider than it -- a count, say.
  */
@@ -69,7 +69,7 @@ const props = defineProps({
     type: String,
     default: null
   },
-  /** No background or shadow until hovered. */
+  /** A transparent background with a tint on hover and press. */
   flat: {
     type: Boolean,
     default: false
@@ -94,17 +94,17 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
-  /** Solid background, no shadow. */
+  /** Accepted by callers that explicitly request a solid surface without elevation. */
   unelevated: {
     type: Boolean,
     default: false
   },
-  /** Raised, with a ledge along the bottom edge that collapses when the button is pressed. */
+  /** Retains the larger corner radius used by this variant. */
   push: {
     type: Boolean,
     default: false
   },
-  /** Adds the Material gloss overlay: a light-to-dark sheen across the button face. */
+  /** Accepted by callers that use the former glossy variant. */
   glossy: {
     type: Boolean,
     default: false
@@ -246,13 +246,10 @@ const classes = computed(() => [
     : props.rounded
       ? 'rounded-[28px]'
       : props.square
-        ? props.push
-          ? 'w-push rounded-none'
-          : 'rounded-none'
+        ? 'rounded-none'
         : props.push
-          ? 'w-push rounded-[7px]'
+          ? 'rounded-[7px]'
           : 'rounded-[3px]',
-  isSolid.value && !props.unelevated ? 'shadow-card' : '',
   props.outline ? 'border border-current' : '',
   isDisabled.value ? 'pointer-events-none opacity-60' : 'cursor-pointer',
   /*
@@ -260,8 +257,7 @@ const classes = computed(() => [
     than with `currentcolor` -- which is the label, and on a button whose `textColor` differs from
     its `color` those are two different answers.
   */
-  isSolid.value ? 'hover:brightness-110' : 'hover:bg-(--w-btn-tint)',
-  props.glossy ? 'w-glossy' : ''
+  !isSolid.value || !props.color ? 'hover:bg-(--w-btn-tint) active:bg-(--w-btn-pressed)' : ''
 ])
 
 const styles = computed(() => {
@@ -303,9 +299,10 @@ const styles = computed(() => {
     of the same color, on a button whose whole point is that it has no fill until it is hovered.
   */
   out['--w-btn-tint'] = 'color-mix(in srgb, var(--w-btn-color) 10%, transparent)'
+  out['--w-btn-pressed'] = 'color-mix(in srgb, var(--w-btn-color) 22%, transparent)'
 
   if (isSolid.value && props.color) {
-    out.backgroundColor = `var(--color-${props.color})`
+    out.backgroundColor = 'var(--w-btn-fill, var(--w-btn-color))'
     // -> Solid buttons default to white text, matching the palette's intended contrast
     out.color = `var(--color-${props.textColor ?? 'white'})`
   } else if (props.color || props.textColor) {
@@ -346,6 +343,14 @@ function onClick(ev) {
 }
 .w-btn--no-caps {
   text-transform: none;
+}
+
+.w-btn:not(:disabled, [aria-disabled='true']):hover {
+  --w-btn-fill: color-mix(in srgb, var(--w-btn-color) 94%, white);
+}
+
+.w-btn:not(:disabled, [aria-disabled='true']):active {
+  --w-btn-fill: color-mix(in srgb, var(--w-btn-color) 86%, black);
 }
 
 /*

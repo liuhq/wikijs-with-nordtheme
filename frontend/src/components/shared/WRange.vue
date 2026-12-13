@@ -31,7 +31,7 @@
       :key="handle"
       type="button"
       role="slider"
-      class="w-unstyled absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full shadow-card transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
+      class="w-unstyled absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full outline-2 -outline-offset-2 outline-(--nord-panel) focus-visible:outline-primary-ink active:cursor-grabbing"
       :style="{ left: `${toPercent(model[handle])}%`, backgroundColor: `var(--color-${color})` }"
       :aria-label="handle === 'min' ? ariaLabelMin : ariaLabelMax"
       :aria-valuemin="handle === 'min' ? min : model.min"

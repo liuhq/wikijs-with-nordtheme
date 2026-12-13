@@ -1,7 +1,5 @@
 <template>
-  <div
-    class="w-btn-group inline-flex flex-nowrap align-middle"
-    :class="unelevated ? 'w-btn-group--unelevated' : ''">
+  <div class="w-btn-group inline-flex flex-nowrap align-middle">
     <slot />
   </div>
 </template>
@@ -12,10 +10,7 @@
  * up, and the seam between two buttons is a single hairline rather than two adjacent edges.
  */
 defineProps({
-  /**
-   * Drops the elevation from the whole group. Set here rather than on each button, since the
-   * buttons read as one surface and their individual shadows would show through the seams.
-   */
+  /** Accepted by callers that explicitly request a group without elevation. */
   unelevated: {
     type: Boolean,
     default: false
@@ -37,10 +32,6 @@ defineProps({
 .w-btn-group :deep(> .w-btn:not(:last-child)) {
   border-start-end-radius: 0;
   border-end-end-radius: 0;
-  /*
-    The seam is a border rather than an inset shadow so that `unelevated` -- which is about the
-    drop shadow -- can switch the one off without also erasing the other.
-  */
   border-inline-end: 1px solid rgb(0 0 0 / 0.12);
 }
 
@@ -49,7 +40,7 @@ defineProps({
   border-inline-end-color: rgb(255 255 255 / 0.15);
 }
 
-.w-btn-group--unelevated :deep(> .w-btn) {
-  box-shadow: none;
+.w-btn-group :deep(> .w-btn:focus-visible) {
+  z-index: 1;
 }
 </style>

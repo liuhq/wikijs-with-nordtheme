@@ -16,9 +16,7 @@
 
 <script setup>
 /**
- * The button that forms the end of a field: a raised key filling the trailing end of a WInput's
- * well, full height and flush with its rounded corner, rather than a flat icon sitting in the well
- * among the value.
+ * The button that fills the trailing end of a WInput, flush with the field's rounded corner.
  *
  * Written into the field's `append` slot, as its last element:
  *
@@ -30,7 +28,7 @@
  *     </template>
  *   </w-input>
  *
- * The key is `.w-field-cap` in `tailwind.css`, beside the well whose padding it reaches into.
+ * The button's surface and states are defined in `tailwind.css`.
  */
 defineProps({
   icon: {

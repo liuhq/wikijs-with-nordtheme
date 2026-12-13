@@ -29,6 +29,16 @@ body.body--dark,
   --nord-selection: var(--nord2);
 }
 
+:root,
+body.body--dark,
+.w-dark-surface {
+  --w-control-border: color-mix(in srgb, var(--nord-ink) 23%, transparent);
+  --w-control-hover: color-mix(in srgb, var(--nord-ink) 9%, transparent);
+  --w-control-pressed: color-mix(in srgb, var(--nord-ink) 16%, transparent);
+  --w-control-panel-hover: color-mix(in srgb, var(--nord-panel) 93%, var(--color-primary-ink));
+  --w-control-panel-pressed: color-mix(in srgb, var(--nord-panel) 86%, var(--color-primary-ink));
+}
+
 ::selection {
   background-color: var(--nord-selection);
   color: var(--nord-ink);
@@ -173,25 +183,19 @@ body::-webkit-scrollbar-thumb {
   }
 }
 
-// The same frosted treatment for WBtn, which has no focus-helper child to tint -- it draws its
-// own hover state -- so the tint is a background on the button itself. Kept alongside the rule
-// above rather than replacing it, because both kinds of button are in play until Quasar is gone.
-//
-// Unlayered (this file is plain CSS, not a Tailwind layer), so it beats the hover-tint utility WBtn
-// carries for its flat variant, which would otherwise cancel the hover step out.
-//
-// `--w-btn-color` rather than `currentcolor`: that is the button's `color` prop, which is the label
-// too unless a `text-color` says otherwise -- and where it does, the fill is meant to stay with the
-// button rather than follow the text. WBtn always sets it, falling back to `currentcolor` itself,
-// so a Quasar-era button that somehow reaches this rule still tints.
+// Tinted secondary actions share WBtn's color in every state.
 .w-btn.acrylic-btn {
-  background-color: color-mix(in srgb, var(--w-btn-color, currentcolor) 10%, transparent);
+  background-color: color-mix(in srgb, var(--w-btn-color) 8%, transparent);
 }
 
 @media (hover: hover) {
-  .w-btn.acrylic-btn:hover {
-    background-color: color-mix(in srgb, var(--w-btn-color, currentcolor) 30%, transparent);
+  .w-btn.acrylic-btn:not(:disabled, [aria-disabled='true']):hover {
+    background-color: color-mix(in srgb, var(--w-btn-color) 15%, transparent);
   }
+}
+
+.w-btn.acrylic-btn:not(:disabled, [aria-disabled='true']):active {
+  background-color: var(--w-btn-pressed);
 }
 
 // A button that sits IN a corner of the viewport rather than floating near it: square on the two edges
@@ -311,19 +315,9 @@ body::-webkit-scrollbar-thumb {
 }
 
 .card-actions {
-  @at-root .body--light & {
-    background-color: #fafafa;
-    background-image: linear-gradient(to bottom, #fcfcfc, #f0f0f0);
-    color: theme.$dark-3;
-    border-top: 1px solid #eee;
-    box-shadow: inset 0 1px 0 0 #fff;
-  }
-  @at-root .body--dark & {
-    background-color: theme.$dark-3;
-    background-image: radial-gradient(at top left, theme.$dark-3, theme.$dark-5);
-    border-top: 1px solid #000;
-    box-shadow: 0 -1px 0 0 color.adjust(theme.$dark-3, $lightness: 2%);
-  }
+  background-color: var(--nord-panel);
+  color: var(--nord-ink);
+  border-top: 1px solid var(--w-control-border);
 }
 
 // ------------------------------------------------------------------
