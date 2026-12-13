@@ -384,28 +384,9 @@ onBeforeUnmount(resetBlog)
   */
   @at-root .body--light & {
     color: $grey-9;
-
-    /*
-      The hairline closing a card's gradient panel, which an ordinary card draws along its bottom and
-      the featured card down its right. One property rather than the pair written twice per edge: the
-      two edges are one line, and a value that has to agree in four places is a value that eventually
-      will not.
-
-      Light: white, a highlight along the edge of the gradient.
-    */
-    --blog-lid-seam: #{'#fff'};
   }
   @at-root .body--dark & {
     color: #fff;
-
-    /*
-      Dark: the page's own background behind the card -- `$dark-6`, set on `body.body--dark` in
-      `MainLayout.vue`, since nothing between the body and the article column paints over it. So the
-      line reads as a sliver of the page showing through rather than as a border drawn on the card,
-      which is what white was doing there: a bright rule across a dark card, and the first thing the
-      eye landed on in the whole listing.
-    */
-    --blog-lid-seam: #{$dark-6};
   }
 
   /* -> The author's own words, in the article's voice rather than in the listing's */
@@ -485,25 +466,24 @@ onBeforeUnmount(resetBlog)
     text-decoration: none;
     transition:
       background-color 0.2s ease,
-      box-shadow 0.2s ease;
+      border-color 0.2s ease;
 
-    @at-root .body--light & {
-      background-color: $grey-1;
-      border: 1px solid rgba(0, 0, 0, 0.07);
-      color: rgba(0, 0, 0, 0.87);
-    }
-    @at-root .body--dark & {
-      background-color: $dark-4;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      color: rgba(255, 255, 255, 0.85);
-    }
+    border: 1px solid var(--w-control-border);
+    background-color: var(--nord-panel);
+    color: var(--nord-ink);
+
     &:hover {
-      @at-root .body--light & {
-        background-color: $grey-2;
-      }
-      @at-root .body--dark & {
-        background-color: $dark-3;
-      }
+      border-color: var(--color-primary-ink);
+      background-color: var(--w-control-panel-hover);
+    }
+
+    &:active {
+      background-color: var(--w-control-panel-pressed);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-ink);
+      outline-offset: 2px;
     }
 
     /*
@@ -526,26 +506,6 @@ onBeforeUnmount(resetBlog)
       padding: 0;
 
       /*
-        A card is lifted off the page; a list row is not. Two layers rather than one -- a tight
-        near-black edge that reads as the card's own weight, and a wider soft one that is the light
-        falling past it -- because a single blurred shadow at this opacity reads as a grey smudge
-        under the card rather than as depth.
-
-        Deeper in the dark theme for the same apparent subtlety: shadow is black on both, and against
-        `dark-4` the light theme's opacities are not a faint shadow but no shadow at all.
-      */
-      @at-root .body--light & {
-        box-shadow:
-          0 1px 2px rgb(0 0 0 / 0.06),
-          0 2px 6px rgb(0 0 0 / 0.05);
-      }
-      @at-root .body--dark & {
-        box-shadow:
-          0 1px 2px rgb(0 0 0 / 0.3),
-          0 2px 6px rgb(0 0 0 / 0.25);
-      }
-
-      /*
         The first post, across every column: the featured card.
 
         `1 / -1` counts to the last line of the EXPLICIT grid, which `auto-fill` still defines -- the
@@ -565,7 +525,7 @@ onBeforeUnmount(resetBlog)
           enough that a band over it is a stripe with a lot of nothing under it; beside the text it
           is a panel, which is what the extra width bought.
 
-          Back to a band below `xs`, where a third of a phone-width card is about 110px of gradient
+          Back to a band below `xs`, where a third of a phone-width card is about 110px of colour
           and the text is left with 220px to hold a title, a blurb, a byline and its tags. The
           featured card keeps its full width there -- the grid is one column anyway -- and only the
           arrangement inside it goes back to the stacked one.
@@ -575,27 +535,6 @@ onBeforeUnmount(resetBlog)
         }
       }
 
-      /*
-        Further off the page under the pointer: the soft layer alone, pushed down and spread wide,
-        which is what a shadow does as its caster rises.
-
-        The tight layer goes rather than growing with it. It is a contact shadow -- the dark seam
-        where an object meets the surface it is resting on -- and a card that has lifted is no longer
-        resting on anything, so kept underneath it reads as a hard line drawn under the card rather
-        than as height.
-
-        White with it, up from `grey-1`: a card that has risen off the page catches more light, so it
-        brightens as it lifts. That is the light theme's answer and not the dark theme's -- white on
-        `dark-4` is not a lift but an inversion, and the card's own ink is white. The dark theme keeps
-        its step towards the lighter surface, which is the same move in its own register.
-      */
-      @at-root .body--light &:hover {
-        background-color: #fff;
-        box-shadow: 0 6px 16px rgb(0 0 0 / 0.08);
-      }
-      @at-root .body--dark &:hover {
-        box-shadow: 0 6px 16px rgb(0 0 0 / 0.32);
-      }
     }
 
     /*
@@ -614,37 +553,18 @@ onBeforeUnmount(resetBlog)
               rather than a few pixels off it */
         padding: 18px 16px;
 
-        /*
-          Lit from the bottom-right corner: an ellipse centred there, the lighter brand shade at the
-          corner falling to the brand colour as it spreads back across the card.
-
-          The custom properties rather than the SCSS `$primary` beside them -- a site themes itself by
-          rewriting `--q-primary` at runtime (see `css/tailwind.css`), which a value compiled into the
-          stylesheet cannot follow. `primary-lighter` is itself a `color-mix` off the same property,
-          so both ends of the gradient re-theme together.
-        */
-        background: radial-gradient(
-          ellipse at bottom right,
-          var(--color-primary-lighter),
-          var(--color-primary)
-        );
-
-        /* -> The hairline closing the lid; the colour is per theme, see `--blog-lid-seam` above */
-        border-bottom: 1px solid var(--blog-lid-seam);
+        background-color: var(--color-primary);
       }
 
       /*
         The featured card's panel: a third of the card, down its left, full height.
 
         `0 0 33.333%` rather than `1 1` -- a third is the figure, not a starting point, so the panel
-        does not grow into the space a short title leaves. The seam turns the corner with it: the
-        same line, drawn on the edge that now divides the two halves.
+        does not grow into the space a short title leaves.
       */
       @at-root .page-blog-list.is-cards .page-blog-post:first-child & {
         @media (min-width: #{$breakpoint-xs-max + 0.02px}) {
           flex: 0 0 33.333%;
-          border-right: 1px solid var(--blog-lid-seam);
-          border-bottom: 0;
         }
 
         /*
@@ -654,11 +574,7 @@ onBeforeUnmount(resetBlog)
           Outside the media query, unlike the arrangement above: below `xs` the panel goes back to a
           band across the top, and it is still the featured card while it does.
         */
-        background: radial-gradient(
-          ellipse at bottom right,
-          var(--color-secondary-lighter),
-          var(--color-secondary)
-        );
+        background-color: var(--color-secondary);
       }
     }
 
@@ -667,7 +583,7 @@ onBeforeUnmount(resetBlog)
       margin-right: 14px;
       color: $primary;
 
-      /* -> On the gradient rather than on the card, so it is drawn in the surface's own ink */
+      /* The icon uses the panel's foreground in the card layout. */
       @at-root .page-blog-list.is-cards & {
         margin: 0;
         color: #fff;

@@ -252,12 +252,10 @@ $nav-shrink-max: 1199.98px;
     @at-root .body--light & {
       background-color: $grey-1;
       border-right: 1px solid rgba($dark-3, 0.1);
-      box-shadow: inset -1px 0 0 #fff;
     }
     @at-root .body--dark & {
       background-color: $dark-4;
       border-right: 1px solid rgba(#fff, 0.12);
-      box-shadow: inset -1px 0 0 rgba($dark-6, 0.5);
     }
 
     .w-list .w-item {
@@ -269,22 +267,11 @@ $nav-shrink-max: 1199.98px;
       }
 
       &.is-active {
-        background: linear-gradient(to bottom, rgba($primary, 0.25), rgba($primary, 0.1));
-        color: $primary;
+        background-color: color-mix(in srgb, var(--color-primary-ink) 16%, transparent);
+        color: var(--color-primary-ink);
 
-        // -> WIcon draws an Iconify reference as <iconify-icon> and anything else via q-icon
-        .w-icon,
-        iconify-icon {
-          color: $primary;
-        }
-
-        @at-root .body--dark & {
-          color: var(--color-primary-light);
-
-          .w-icon,
-          iconify-icon {
-            color: var(--color-primary-light);
-          }
+        .w-icon {
+          color: var(--color-primary-ink);
         }
       }
     }

@@ -100,9 +100,7 @@ async function copy() {
   /* -> Colour only: WCardActions already lays the bar out */
   &-actions {
     background-color: $dark-3;
-    background-image: radial-gradient(at top left, $dark-3, $dark-5);
-    border-top: 1px solid #000;
-    box-shadow: 0 -1px 0 0 rgba(#fff, 0.06);
+    border-top: 1px solid rgb(255 255 255 / 0.15);
     color: #fff;
   }
 

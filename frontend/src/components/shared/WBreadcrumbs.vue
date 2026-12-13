@@ -92,6 +92,16 @@ const separatorStyle = computed(() =>
 </script>
 
 <style scoped>
+.w-breadcrumbs__el:any-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.w-breadcrumbs__el:any-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 /* Matches the 125% the original used, so an icon-only crumb stays larger than its label */
 .w-breadcrumbs__el-icon {
   font-size: 125%;

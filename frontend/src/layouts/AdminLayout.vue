@@ -805,7 +805,6 @@ onMounted(async () => {
 </script>
 
 <style lang="scss">
-@use 'sass:color';
 
 .admin-nav {
   height: 100%;
@@ -861,11 +860,9 @@ onMounted(async () => {
     }
   }
 
-  // -> The section headings between nav groups; the double shadow is the divider above them
+  // Section headings share a single divider with the navigation below them.
   .w-item-label--header {
-    box-shadow:
-      0 -1px 0 0 rgba(255, 255, 255, 0.15),
-      0 -2px 0 0 color.adjust($dark-6, $lightness: -1%);
+    border-top: 1px solid rgb(255 255 255 / 0.15);
     padding-top: 16px;
   }
 }

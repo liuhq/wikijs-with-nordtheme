@@ -79,7 +79,7 @@
               size="sm">
               <locale-selector-menu :offset="[-5, 5]" />
             </w-btn>
-            <w-separator v-if="canBrowse" class="sidebar-actions-sep" vertical />
+            <w-separator v-if="canBrowse" dark vertical />
           </template>
           <w-btn
             v-if="canBrowse"
@@ -419,62 +419,20 @@ function openSidebar() {
 </script>
 
 <style lang="scss">
-/*
-  The bar's bottom edge is a dark line over a light one, drawn here as a hairline pair rather than as
-  this bar's border plus `.sidebar-nav`'s top border: a border stays a whole CSS pixel on a scaled
-  display, which put it at twice the weight of the separator between the buttons. The light half has
-  to be drawn from this side because the nav below is its own scroll container, and anything it
-  drew would scroll away with the list. 39px is the old 38px bar plus the nav's 1px border, so the
-  list does not move.
-
-  The padding is exactly the pair's height -- two DEVICE pixels -- rather than a fixed 2px. At 2px the
-  pair, thinned towards the top, left the rest of the padding showing the bar's own colour beneath it
-  on a scaled display: a fractional strip that read as a heavier light line wherever what follows is
-  darker than the bar (the nav's "In this folder" band). Sized to the pair, the light hairline is the
-  last thing the bar paints, and the buttons, and the separator running down to the pair, take up the
-  fraction of a pixel instead.
-*/
 .sidebar-actions {
-  position: relative;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.05) 100%);
   height: 39px;
-  padding-bottom: calc(2px / var(--w-dpr, 1));
+  border-bottom: 1px solid rgb(255 255 255 / 0.15);
 
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 50%, rgba(255, 255, 255, 0.15) 50%);
-    transform: scaleY(calc(1 / var(--w-dpr, 1)));
-    transform-origin: top left;
-    pointer-events: none;
-  }
-
-  // -> The nav keeps its own light top border for when there is no bar above it, under the header
   + .sidebar-nav {
     border-top: none;
   }
 
-  // -> Where the two buttons above get their colour, so neither carries a `color` prop: `WBtn` emits
-  //    an inline `color`, which would outrank this rule
   .w-btn {
-    color: rgba(255, 255, 255, 0.8);
-  }
+    color: var(--nord6);
 
-  /*
-    The rule between the two buttons is the same dark-then-light hairline pair as the bar's bottom
-    edge, drawn as ONE separator two lines wide so the hairline transform thins both halves alike.
-    Colours are pinned rather than left to `--w-hairline-color`, which flips to white in dark mode,
-    and the sidebar is dark in both.
-  */
-  .sidebar-actions-sep {
-    width: 2px;
-
-    &::after {
-      background: linear-gradient(to right, rgba(0, 0, 0, 0.2) 50%, rgba(255, 255, 255, 0.15) 50%);
+    &:focus-visible {
+      outline-color: var(--nord8);
+      outline-offset: -3px;
     }
   }
 }

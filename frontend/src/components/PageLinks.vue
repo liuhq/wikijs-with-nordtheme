@@ -223,33 +223,18 @@ watch(
   padding: 0.75rem 0;
 }
 
-/*
-  One card. The shape `block-index` gives a page in a listing, so that a page pointing at this one
-  looks the way a page listed in the content does -- a pale panel with a heavy left edge that takes
-  the brand colour on hover, and the circled arrow at its right.
-
-  Ported rather than shared: that one is a Lit component styling its own shadow tree off `--q-` custom
-  properties, and this is an app component in a stylesheet with `$primary` and the theme classes in
-  scope. What is worth keeping identical is what a reader sees.
-*/
 .page-links-card {
+  --page-links-ink: var(--color-primary-ink);
+
   display: flex;
   position: relative;
   align-items: center;
   gap: 14px;
   padding: 0.75rem 1rem;
-  /* -> Room for the arrow, which is positioned against the right edge rather than laid out */
-  padding-right: 3.5rem;
+  padding-inline-end: 3.5rem;
+  border: 1px solid var(--w-control-border);
   border-radius: 5px;
-  /*
-    The card's own ink, named so the arrow below can mix against it. `currentColor` would not do the
-    job there -- the arrow sets a colour of its own for its resting state, so `currentColor` inside it
-    resolves to that grey rather than to the card's.
-
-    The custom property rather than the compiled `$primary`: the property is the site's own brand
-    colour, set at runtime from its theme, where `$primary` is the default it was built with.
-  */
-  --page-links-ink: var(--color-primary);
+  background-color: var(--nord-panel);
   color: var(--page-links-ink);
   text-decoration: none;
   font-weight: 500;
@@ -257,34 +242,18 @@ watch(
     background-color 0.15s var(--ease-standard),
     border-color 0.15s var(--ease-standard);
 
-  @at-root .body--light & {
-    background-color: #fafafa;
-    background-image: linear-gradient(to bottom, #fff, #fafafa);
-    border-right: 1px solid rgba(0, 0, 0, 0.05);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    border-left: 5px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 3px 8px 0 rgba(116, 129, 141, 0.1);
-
-    &:hover {
-      background-image: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.95));
-      border-left-color: var(--color-primary);
-    }
+  &:hover {
+    border-color: var(--page-links-ink);
+    background-color: var(--w-control-panel-hover);
   }
-  @at-root .body--dark & {
-    background-color: #222;
-    background-image: linear-gradient(to bottom, #161b22, #0d1117);
-    border-right: 1px solid rgba(0, 0, 0, 0.5);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
-    border-left: 5px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
-    /* -> The app's lightened brand shade, as the block uses on a dark row: primary is picked to read
-          on white and is too dim against #161b22 */
-    --page-links-ink: var(--color-primary-light);
 
-    &:hover {
-      background-image: linear-gradient(to bottom, #1e232a, #161b22);
-      border-left-color: var(--color-primary);
-    }
+  &:active {
+    background-color: var(--w-control-panel-pressed);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--page-links-ink);
+    outline-offset: 2px;
   }
 }
 
@@ -339,7 +308,7 @@ watch(
 */
 .page-links-card-arrow {
   position: absolute;
-  right: 0.75rem;
+  inset-inline-end: 0.75rem;
   pointer-events: none;
   color: rgba(0, 0, 0, 0.2);
   transition: color 0.15s var(--ease-standard);
@@ -348,7 +317,7 @@ watch(
     color: rgba(255, 255, 255, 0.2);
   }
 
-  @at-root .page-links-card:hover & {
+  @at-root .page-links-card:is(:hover, :focus-visible) & {
     color: color-mix(in srgb, var(--page-links-ink) 50%, transparent);
   }
 }

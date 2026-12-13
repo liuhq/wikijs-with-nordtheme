@@ -89,7 +89,6 @@ const isDark = computed({
   padding: 0 12px 3px;
   border-radius: 0 0 5px 5px;
   background-color: #7c3aed;
-  box-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
   color: #fff;
   font-size: 11px;
   line-height: 1;

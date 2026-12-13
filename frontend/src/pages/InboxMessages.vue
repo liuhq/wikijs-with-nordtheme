@@ -448,11 +448,7 @@ onMounted(() => {
 }
 
 .inbox-entry--unread {
-  background: linear-gradient(to right, rgba($primary, 0.08), transparent);
-
-  @at-root .body--dark & {
-    background: linear-gradient(to right, rgba($primary, 0.18), transparent);
-  }
+  background-color: color-mix(in srgb, var(--color-primary-ink) 10%, transparent);
 }
 
 .inbox-excerpt {

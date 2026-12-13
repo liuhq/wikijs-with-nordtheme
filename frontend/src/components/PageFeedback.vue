@@ -499,90 +499,53 @@ onBeforeUnmount(() => {
     padding: 12px 16px;
     text-decoration: none;
 
-    /*
-      The card a comment is drawn as in the Talk view (`.page-comment` in `PageComment.vue`), on the
-      same surface (`.is-feedback-board` in `_page-chrome.scss`): its radius, its hairline, its faint
-      two-layer shadow and its ink, and its inner spacing (`.page-comment-main`) -- so that a board's
-      ideas and the discussions under them read as the same kind of thing. Kept in step by hand: the
-      two are scoped to different components and share no class.
-    */
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    --page-feedback-idea-surface: var(--nord-panel);
+
+    border: 1px solid var(--w-control-border);
     border-radius: 8px;
-    background-color: #fff;
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.04),
-      0 2px 8px rgba(0, 0, 0, 0.04);
-    color: #26292e;
-    transition: border-color 0.2s ease;
+    background-color: var(--page-feedback-idea-surface);
+    color: var(--nord-ink);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
 
-    @at-root .body--dark & {
-      border-color: rgba(255, 255, 255, 0.06);
-      background-color: $dark-2;
-      box-shadow:
-        0 1px 2px rgba(0, 0, 0, 0.3),
-        0 2px 8px rgba(0, 0, 0, 0.2);
-      color: rgba(255, 255, 255, 0.87);
-    }
-
-    /*
-      The one thing a comment does not have: a comment is not a link, and an idea is. Its hairline
-      takes the brand colour under the pointer, the vote box's own hover, with the faintest wash of it
-      rising from the bottom over the card's own fill -- rather than the card lifting the way a blog's
-      cards do, which would no longer match the comments.
-    */
-    /*
-      A settled idea is tinted from its bottom-left corner in its status's colour -- the badge's
-      (`FEEDBACK_STATUS_LOOK` in `helpers/pageFeedback.js`) -- so that what is done and what is turned
-      down can be told apart down a long listing before any badge is read. The glow's shape is the page
-      header's (`--page-header-glow` in `_page-chrome.scss`). A variable rather than a background of
-      its own, so that the hover below can draw over it rather than replace it.
-    */
     &.is-completed {
       --page-feedback-idea-tint: var(--color-emerald-600);
     }
+
     &.is-closed {
-      --page-feedback-idea-tint: var(--color-red-8);
+      --page-feedback-idea-tint: var(--color-negative);
     }
+
     &.is-completed,
     &.is-closed {
-      --page-feedback-idea-glow: radial-gradient(
-        ellipse 55% 180% at 0% 100%,
-        color-mix(
-          in srgb,
-          var(--page-feedback-idea-tint) var(--page-feedback-idea-tint-strength),
-          transparent
-        ),
-        transparent
+      --page-feedback-idea-surface: color-mix(
+        in srgb,
+        var(--nord-panel) 90%,
+        var(--page-feedback-idea-tint)
       );
-      --page-feedback-idea-tint-strength: 7%;
-      background-image: var(--page-feedback-idea-glow);
-
-      /* -> A little more on the dark card, for the hover's reason below */
-      @at-root .body--dark & {
-        --page-feedback-idea-tint-strength: 10%;
-      }
     }
 
     &:hover {
-      border-color: var(--color-primary);
-      background-image:
-        linear-gradient(
-          to top,
-          color-mix(in srgb, var(--color-primary) 5%, transparent),
-          transparent
-        ),
-        var(--page-feedback-idea-glow, none);
+      border-color: var(--color-primary-ink);
+      background-color: color-mix(
+        in srgb,
+        var(--page-feedback-idea-surface) 93%,
+        var(--color-primary-ink)
+      );
+    }
 
-      /* -> A little more on the dark card, where the same share of colour barely registers */
-      @at-root .body--dark & {
-        background-image:
-          linear-gradient(
-            to top,
-            color-mix(in srgb, var(--color-primary) 8%, transparent),
-            transparent
-          ),
-          var(--page-feedback-idea-glow, none);
-      }
+    &:active {
+      background-color: color-mix(
+        in srgb,
+        var(--page-feedback-idea-surface) 86%,
+        var(--color-primary-ink)
+      );
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-ink);
+      outline-offset: 2px;
     }
 
     &-body {

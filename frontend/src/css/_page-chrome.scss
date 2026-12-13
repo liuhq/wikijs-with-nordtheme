@@ -136,7 +136,7 @@ $toc-overlay-max: 749.98px;
   @include hairline-edge(bottom, --page-breadcrumbs-rule);
 
   @at-root .body--light & {
-    background: linear-gradient(to bottom, $grey-1 0%, $grey-3 100%) border-box;
+    background-color: $grey-1;
     --page-breadcrumbs-rule: #{$grey-4};
   }
   /*
@@ -147,8 +147,8 @@ $toc-overlay-max: 749.98px;
   @at-root .body--light & {
     color: var(--nord0);
   }
-  @at-root .body--dark & {
-    background: linear-gradient(to bottom, $dark-3 0%, $dark-4 100%) border-box;
+  @at-root .body--dark &, .w-dark-surface & {
+    background-color: $dark-4;
     --page-breadcrumbs-rule: #{$dark-3};
     color: var(--nord6);
   }
@@ -195,7 +195,7 @@ $toc-overlay-max: 749.98px;
   }
   /* -> A step down the same ramp, so the band reads as deliberate against a dark page rather than as
         the light theme's bar left switched on */
-  @at-root .body--dark & {
+  @at-root .body--dark &, .w-dark-surface & {
     background: linear-gradient(to bottom, var(--color-indigo-7) 0%, var(--color-indigo-9) 100%)
       border-box;
     --page-breadcrumbs-rule: var(--color-indigo-9);

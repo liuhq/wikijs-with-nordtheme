@@ -782,23 +782,6 @@ $lit-edge-dark: rgb(255 255 255 / 0.08);
 $pane-bg-light: $grey-2;
 $pane-bg-dark: $dark-5;
 
-/*
-  Each bar is shaded rather than flat: light at the top, settling onto the bar colour at the bottom,
-  so that with the lit edge above it and the darker rule below the band reads as a surface turning
-  away from the light rather than as a stripe of a second colour laid over the card.
-
-  The two themes take their top from different places, and deliberately. Light can use the pane's own
-  grey, which is 21 steps above the bar colour. Dark cannot: `$dark-5` to `$dark-6` is six steps of a
-  0-255 scale and comes out as no gradient at all, so it starts one rung up the ramp instead -- far
-  enough to read as shading, which is the whole reason the gradient is there, without the top of the
-  band lifting clear of the column it sits in.
-*/
-$bar-gradient-top-light: $pane-bg-light;
-$bar-gradient-top-dark: $dark-4;
-
-$bar-gradient-light: linear-gradient(to bottom, $bar-gradient-top-light, $bar-bg-light);
-$bar-gradient-dark: linear-gradient(to bottom, $bar-gradient-top-dark, $bar-bg-dark);
-
 .layout-tags {
   /*
     A dark ground in BOTH themes, a shade apart rather than a theme apart: light mode gets the dark
@@ -956,10 +939,7 @@ $bar-gradient-dark: linear-gradient(to bottom, $bar-gradient-top-dark, $bar-bg-d
     padding: $bar-padding-y 1rem;
 
     /*
-      In the toggle's own language: `push` gives WBtn the same 7px corner and the same ledge, and its
-      colours are what the segments' unselected halves carry in each theme. Set here rather than
-      through WBtn's `color` / `text-color`, which it writes as inline styles that no theme rule can
-      reach -- black on white that way stayed black on white in dark mode.
+      The clear button shares the segmented controls' flat surface.
 
       Its BOX is stated outright -- the band's shared control height, and the width the button already
       stood at -- rather than left to grow out of an icon plus padding, which is what lets the icon
@@ -974,19 +954,21 @@ $bar-gradient-dark: linear-gradient(to bottom, $bar-gradient-top-dark, $bar-bg-d
     */
     .w-btn {
       /* -> Parked at the far end, out of the toggles' flow; see the note on the bar above */
-      margin-left: auto;
+      margin-inline-start: auto;
       /* stylelint-disable-next-line declaration-no-important */
       min-height: $bar-control-height !important;
       width: $clear-width;
 
-      @at-root .body--light & {
-        background-color: #fff;
-        color: #000;
+      border: 1px solid var(--w-control-border);
+      background-color: var(--nord-panel);
+      color: var(--nord-ink);
+
+      &:hover {
+        background-color: var(--w-control-panel-hover);
       }
-      /* -> The dark toggle's unselected face and ink (`--w-depth-top1` / `--w-depth-ink` in WBtnToggle) */
-      @at-root .body--dark & {
-        background-color: #3a3d44;
-        color: #ecedef;
+
+      &:active {
+        background-color: var(--w-control-panel-pressed);
       }
     }
 
@@ -1001,14 +983,10 @@ $bar-gradient-dark: linear-gradient(to bottom, $bar-gradient-top-dark, $bar-bg-d
     /* -> No right edge of its own: the column draws that one, and for its whole height -- see `&-sd` */
     @at-root .body--light & {
       background-color: $bar-bg-light;
-      background-image: $bar-gradient-light;
-      border-top: 1px solid $lit-edge-light;
       border-bottom: 1px solid $bar-border-light;
     }
     @at-root .body--dark & {
       background-color: $bar-bg-dark;
-      background-image: $bar-gradient-dark;
-      border-top: 1px solid $lit-edge-dark;
       border-bottom: 1px solid $bar-border-dark;
     }
   }
@@ -1164,14 +1142,10 @@ $bar-gradient-dark: linear-gradient(to bottom, $bar-gradient-top-dark, $bar-bg-d
     /* -> The same surface as the AND/OR bar beside it; see `$bar-bg-light` */
     @at-root .body--light & {
       background-color: $bar-bg-light;
-      background-image: $bar-gradient-light;
-      border-top: 1px solid $lit-edge-light;
       border-bottom: 1px solid $bar-border-light;
     }
     @at-root .body--dark & {
       background-color: $bar-bg-dark;
-      background-image: $bar-gradient-dark;
-      border-top: 1px solid $lit-edge-dark;
       border-bottom: 1px solid $bar-border-dark;
     }
   }
@@ -1223,46 +1197,24 @@ $bar-gradient-dark: linear-gradient(to bottom, $bar-gradient-top-dark, $bar-bg-d
     border-radius: 6px;
     color: inherit;
     text-decoration: none;
+    border: 2px solid var(--w-control-border);
+    background-color: var(--nord-panel);
     transition:
-      border-color 0.2s var(--ease-standard),
-      box-shadow 0.2s var(--ease-standard);
+      background-color 0.2s var(--ease-standard),
+      border-color 0.2s var(--ease-standard);
 
-    /*
-      Raised off the pane rather than drawn on it: on grey, a bordered white box reads as a hole and a
-      shadowed one as a card. Dark mode keeps a faint edge at rest as well, because a shadow over a
-      near-black pane is almost nothing to look at.
-
-      The border is 2px WIDE AT REST, transparent in light and barely there in dark, because the width
-      is what must not change: it is reserved space, and growing a 1px border into a 2px one on hover
-      would pull every line inside the card in by a pixel. Dark's resting edge carries the same ink
-      over those two pixels as it did over one -- half the alpha -- so what changes on hover is the
-      colour and nothing else.
-
-      Elevation 1 at rest (`--shadow-card`, the same token a WCard carries) and elevation 2 on hover
-      (`$shadow-2`): two steps, so the lift is something that happens rather than something already
-      there. They have to be different tokens to say that at all -- `--shadow-menu` and `$shadow-2`
-      are the same three shadows written twice, so a card using one for rest and the other for hover
-      does not move.
-    */
-    @at-root .body--light & {
-      background-color: #fff;
-      border: 2px solid transparent;
-      box-shadow: var(--shadow-card);
-
-      &:hover {
-        border-color: $primary;
-        box-shadow: $shadow-2;
-      }
+    &:hover {
+      border-color: var(--color-primary-ink);
+      background-color: var(--w-control-panel-hover);
     }
-    @at-root .body--dark & {
-      background-color: $dark-3;
-      border: 2px solid rgb(255 255 255 / 0.04);
-      box-shadow: var(--shadow-card);
 
-      &:hover {
-        border-color: var(--color-primary-light);
-        box-shadow: $shadow-2;
-      }
+    &:active {
+      background-color: var(--w-control-panel-pressed);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-ink);
+      outline-offset: 2px;
     }
 
     &-head {

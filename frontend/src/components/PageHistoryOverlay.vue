@@ -174,7 +174,6 @@
                   </w-list>
                 </w-menu>
               </w-btn>
-              <!-- Not `unelevated`: the push ledge is the point, and that prop would flatten it. -->
               <w-btn-group>
                 <w-btn
                   push

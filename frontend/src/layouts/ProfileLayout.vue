@@ -320,12 +320,10 @@ $nav-shrink-max: 1199.98px;
     @at-root .body--light & {
       background-color: $grey-1;
       border-right: 1px solid rgba($dark-3, 0.1);
-      box-shadow: inset -1px 0 0 #fff;
     }
     @at-root .body--dark & {
       background-color: $dark-4;
       border-right: 1px solid rgba(#fff, 0.12);
-      box-shadow: inset -1px 0 0 rgba($dark-6, 0.5);
     }
 
     .w-list .w-item {
@@ -336,29 +334,12 @@ $nav-shrink-max: 1199.98px;
         color: rgba(255, 255, 255, 0.75);
       }
 
-      // -> `--color-primary` follows the site's theme colour; the compiled `$primary` is always the default blue
       &.is-active {
-        background: linear-gradient(
-          to bottom,
-          color-mix(in srgb, var(--color-primary) 25%, transparent),
-          color-mix(in srgb, var(--color-primary) 10%, transparent)
-        );
-        color: var(--color-primary);
+        background-color: color-mix(in srgb, var(--color-primary-ink) 16%, transparent);
+        color: var(--color-primary-ink);
 
-        // -> WIcon draws an Iconify reference as <iconify-icon> and anything else via q-icon
-        .w-icon,
-        iconify-icon {
-          color: var(--color-primary);
-        }
-
-        // -> Same lightened primary as the section headings; the plain primary is too dim on this surface
-        @at-root .body--dark & {
-          color: var(--color-primary-light);
-
-          .w-icon,
-          iconify-icon {
-            color: var(--color-primary-light);
-          }
+        .w-icon {
+          color: var(--color-primary-ink);
         }
       }
     }
@@ -377,48 +358,10 @@ $nav-shrink-max: 1199.98px;
 
   .actions-bar {
     display: flex;
-    padding: 16px;
-    background:
-      linear-gradient(to right, #fff, transparent),
-      linear-gradient(to bottom, rgba($secondary, 0.1), transparent);
     justify-content: flex-end;
-    position: relative;
-
-    @at-root .body--dark & {
-      background:
-        linear-gradient(to right, $dark-3, transparent),
-        linear-gradient(to bottom, rgba($secondary, 0.1), transparent);
-    }
-
-    &:before {
-      content: '';
-      width: 100%;
-      height: 10px;
-      background:
-        linear-gradient(to right, #fff, transparent),
-        linear-gradient(to top, rgba($secondary, 0.05), transparent);
-      position: absolute;
-      top: -13px;
-      left: 0;
-      z-index: 0;
-
-      @at-root .body--dark & {
-        background:
-          linear-gradient(to right, $dark-3, transparent),
-          linear-gradient(to top, rgba($secondary, 0.05), transparent);
-      }
-    }
-
-    &:after {
-      content: '';
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(to right, transparent, rgba($secondary, 0.25));
-      position: absolute;
-      top: -2px;
-      left: 0;
-      z-index: 0;
-    }
+    padding: 16px;
+    border-top: 1px solid var(--w-control-border);
+    background-color: var(--nord-panel);
   }
 
   /*

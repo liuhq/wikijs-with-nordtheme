@@ -933,11 +933,8 @@ function checkForUpdates() {
   }
 
   .w-card-actions {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.03));
-
-    @at-root .body--dark & {
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2));
-    }
+    border-top: 1px solid var(--w-control-border);
+    background-color: var(--nord-panel);
   }
 }
 </style>

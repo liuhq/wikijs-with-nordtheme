@@ -26,7 +26,6 @@
         :options="localeOptions"
         :aria-label="t('tools.pageGraph.locale')" />
       <w-btn-toggle
-        class="page-graph-views"
         :model-value="state.view"
         :options="viewOptions"
         :aria-label="t('tools.pageGraph.views')"
@@ -537,12 +536,6 @@ onBeforeUnmount(() => {
 
   &-toolbar {
     flex: 0 0 auto;
-    /*
-      The same room above the controls as below them, with the bar as tall as that makes it. The
-      search field and the locale select fill 36px and the keycaps 39px with their skirt, which the
-      toggle's own margin reserves (`&-views` below), so the skirt is what the bottom is measured
-      to. A 50px bar left them 3px of it, with the select's shadow and the skirt touching the border.
-    */
     padding-block: 8px;
 
     @at-root .body--light & {
@@ -564,15 +557,6 @@ onBeforeUnmount(() => {
   &-locale {
     flex: 0 0 auto;
     min-width: 140px;
-  }
-
-  /*
-    The keycaps' 3px skirt hangs below the toggle's box, so centring the box alone left the caps
-    riding low against every other control in the bar. Reserving the skirt's height makes the whole
-    cap, skirt included, what gets centred.
-  */
-  &-views {
-    margin-bottom: 3px;
   }
 
   &-matches,

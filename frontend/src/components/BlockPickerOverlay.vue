@@ -329,61 +329,35 @@ onMounted(async () => {
     grid-template-columns: repeat(auto-fill, minmax(max(280px, calc(50% - 6px)), 1fr));
   }
 
-  /*
-    -> A card is the whole hit target, so the icon and the text are both part of choosing it
-
-    It floats on its shadow rather than sitting in a border: deeper on hover, and ringed by a glow of
-    the site's primary colour once picked. Selection is a shadow too, so nothing reflows as it moves
-    between cards. Dark mode takes the raised surface `w-card` uses instead of staying white, which at
-    this size would glare and would need its own text colour to stay readable.
-  */
   &-card {
     display: flex;
     flex-wrap: nowrap;
     align-items: flex-start;
     gap: 12px;
     padding: 12px;
+    border: 1px solid var(--w-control-border);
     border-radius: 6px;
-    background-color: #fff;
+    background-color: var(--nord-panel);
     color: inherit;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
-    box-shadow:
-      0 1px 3px rgb(0 0 0 / 0.12),
-      0 1px 2px rgb(0 0 0 / 0.06);
-    transition: box-shadow 0.15s var(--ease-standard);
+    transition:
+      background-color 0.15s var(--ease-standard),
+      border-color 0.15s var(--ease-standard);
 
     &:hover {
-      box-shadow:
-        0 5px 12px rgb(0 0 0 / 0.16),
-        0 2px 4px rgb(0 0 0 / 0.08);
+      background-color: var(--w-control-panel-hover);
     }
 
-    &.is-selected,
-    &.is-selected:hover {
-      box-shadow:
-        0 0 0 2px var(--color-primary),
-        0 0 14px 2px color-mix(in srgb, var(--color-primary) 45%, transparent);
+    &:active,
+    &.is-selected {
+      border-color: var(--color-primary-ink);
+      background-color: var(--w-control-panel-pressed);
     }
 
-    @at-root .body--dark & {
-      background-color: $dark-3;
-      box-shadow:
-        0 1px 3px rgb(0 0 0 / 0.5),
-        0 1px 2px rgb(0 0 0 / 0.35);
-
-      &:hover {
-        box-shadow:
-          0 5px 14px rgb(0 0 0 / 0.6),
-          0 2px 5px rgb(0 0 0 / 0.4);
-      }
-
-      &.is-selected,
-      &.is-selected:hover {
-        box-shadow:
-          0 0 0 2px var(--color-primary),
-          0 0 16px 3px color-mix(in srgb, var(--color-primary) 55%, transparent);
-      }
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-ink);
+      outline-offset: 2px;
     }
   }
 
