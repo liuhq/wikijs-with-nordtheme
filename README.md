@@ -1,35 +1,27 @@
 > [!NOTE]
-> This Nord-themed fork of Wiki.js follows upstream releases and limits its changes to appearance.
+> This Nord-themed fork of Wiki.js limits its changes to appearance.
+> See [Nord releases](#nord-releases) for versioning and container images.
 > Please report functional bugs using the [upstream Wiki.js bug report form](https://github.com/requarks/wiki/issues/new?template=1-report-a-bug.yml).
 
-<div align="center">
+## Nord releases
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://static.requarks.io/logo/wikijs-full-darktheme.svg">
-  <img alt="Wiki.js" src="https://static.requarks.io/logo/wikijs-full.svg" width="600">
-</picture>
+This fork uses the upstream Wiki.js major and minor version numbers. The patch number tracks this
+fork's own iterations. The first Nord release is `3.9.0`, based on Wiki.js `3.9.0`.
 
-![GitHub Release](https://img.shields.io/github/v/release/requarks/wiki?style=flat&logo=wiki.js&cacheSeconds=300)
-[![License](https://img.shields.io/badge/license-AGPLv3-blue.svg?style=flat)](https://github.com/requarks/wiki/blob/master/LICENSE)
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/ngpixel?logo=github&color=ea4aaa)](https://github.com/users/NGPixel/sponsorship)
-[![Open Collective backers and sponsors](https://img.shields.io/opencollective/all/wikijs?label=backers&color=218bff&logo=opencollective&logoColor=white)](https://opencollective.com/wikijs)  
-[![Chat on Discord](https://img.shields.io/badge/discord-join-8D96F6.svg?style=flat&logo=discord&logoColor=white)](https://discord.gg/rcxt9QS2jd)
-[![Follow on Bluesky](https://img.shields.io/badge/bluesky-%40js.wiki-blue.svg?style=flat&logo=bluesky&logoColor=white)](https://bsky.app/profile/js.wiki)
-[![Follow on Telegram](https://img.shields.io/badge/telegram-%40wiki__js-blue.svg?style=flat&logo=telegram)](https://t.me/wiki_js)
-[![Reddit](https://img.shields.io/badge/reddit-%2Fr%2Fwikijs-orange?logo=reddit&logoColor=white)](https://www.reddit.com/r/wikijs/)
+To publish a container image, push the release commit on `nordtheme` and then push a Git tag in the
+form `nordtheme-<major>.<minor>.<patch>`. The prefix makes the fork's tags distinct from upstream tags.
+Use the remote for this fork in place of `origin` if it has a different name.
 
-##### Next Generation Open Source Wiki
+```sh
+git push origin nordtheme
+git tag -a nordtheme-3.9.0 -m 'Nord theme 3.9.0' nordtheme
+git push origin refs/tags/nordtheme-3.9.0
+```
 
-</div>
-
-- **[Official Website](https://js.wiki)**
-- **[Documentation](https://docs.js.wiki)**
-- [Requirements](https://docs.js.wiki/setup/requirements)
-- [Installation](https://docs.js.wiki/setup/installation)
-- [Changelog](https://github.com/requarks/wiki/releases)
-- [Feature Requests](https://feedback.js.wiki/)
-- Chat with us on [Discord](https://discord.gg/rcxt9QS2jd)
-- [Translations](https://docs.js.wiki/dev/translations) *(We need your help!)*
+The [Publish Nord Image workflow](.github/workflows/build.yml) publishes the Linux `amd64` and
+`arm64` images as `ghcr.io/liuhq/wikijs-with-nordtheme:3.9.0`. New packages are private by
+default. To allow anonymous pulls, set the package visibility to **Public** in **Package settings**
+after the first publish.
 
 ## Development
 
@@ -59,6 +51,35 @@ after the containers have stopped. Run `just build` to regenerate the outputs in
 Run `just clean-data` to reset the development data. After confirmation, it stops the containers and
 permanently deletes the development PostgreSQL volume and the workspace's `data/` directory. Run
 `just up` followed by `just dev-backend` to initialize a fresh database.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://static.requarks.io/logo/wikijs-full-darktheme.svg">
+  <img alt="Wiki.js" src="https://static.requarks.io/logo/wikijs-full.svg" width="600">
+</picture>
+
+![GitHub Release](https://img.shields.io/github/v/release/requarks/wiki?style=flat&logo=wiki.js&cacheSeconds=300)
+[![License](https://img.shields.io/badge/license-AGPLv3-blue.svg?style=flat)](https://github.com/requarks/wiki/blob/master/LICENSE)
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/ngpixel?logo=github&color=ea4aaa)](https://github.com/users/NGPixel/sponsorship)
+[![Open Collective backers and sponsors](https://img.shields.io/opencollective/all/wikijs?label=backers&color=218bff&logo=opencollective&logoColor=white)](https://opencollective.com/wikijs)  
+[![Chat on Discord](https://img.shields.io/badge/discord-join-8D96F6.svg?style=flat&logo=discord&logoColor=white)](https://discord.gg/rcxt9QS2jd)
+[![Follow on Bluesky](https://img.shields.io/badge/bluesky-%40js.wiki-blue.svg?style=flat&logo=bluesky&logoColor=white)](https://bsky.app/profile/js.wiki)
+[![Follow on Telegram](https://img.shields.io/badge/telegram-%40wiki__js-blue.svg?style=flat&logo=telegram)](https://t.me/wiki_js)
+[![Reddit](https://img.shields.io/badge/reddit-%2Fr%2Fwikijs-orange?logo=reddit&logoColor=white)](https://www.reddit.com/r/wikijs/)
+
+##### Next Generation Open Source Wiki
+
+</div>
+
+- **[Official Website](https://js.wiki)**
+- **[Documentation](https://docs.js.wiki)**
+- [Requirements](https://docs.js.wiki/setup/requirements)
+- [Installation](https://docs.js.wiki/setup/installation)
+- [Changelog](https://github.com/requarks/wiki/releases)
+- [Feature Requests](https://feedback.js.wiki/)
+- Chat with us on [Discord](https://discord.gg/rcxt9QS2jd)
+- [Translations](https://docs.js.wiki/dev/translations) *(We need your help!)*
 
 <h2 align="center">Donate</h2>
 

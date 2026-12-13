@@ -1,151 +1,80 @@
-name: Build + Publish
+name: Publish Nord Image
 
 on:
   push:
-    branches:
-      - scarlett
-  workflow_dispatch:
+    tags:
+      - 'nordtheme-[0-9]+.[0-9]+.[0-9]+'
 
 jobs:
-  build:
-    name: Build
+  publish:
+    if: ${{ !github.event.deleted }}
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       packages: write
 
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Setup Node.js environment
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 26.x
 
-      # ---------------------------------------------------
-      # COMPUTE VERSION
-      # ---------------------------------------------------
-
-      - name: Get Next Version
-        if: github.event_name == 'workflow_dispatch'
-        id: semver
-        uses: ietf-tools/semver-action@v1
-        with:
-          token: ${{ github.token }}
-          branch: ${{ github.ref_name }}
-          skipInvalidTags: true
-          patchAll: true
-
-      - name: Set Build Variables (Release)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Set release version
+        id: release
+        shell: bash
         run: |
-          echo "REL_VERSION=${{ steps.semver.outputs.nextStrict }}" >> $GITHUB_ENV
+          version=${GITHUB_REF_NAME#nordtheme-}
+          if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Expected a release tag in the form nordtheme-MAJOR.MINOR.PATCH"
+            exit 1
+          fi
 
-      - name: Set Build Variables (Dev)
-        if: github.event_name != 'workflow_dispatch'
-        run: |
-          LATEST_TAG=$(git describe --tags --abbrev=0)
-          echo "REL_VERSION=${LATEST_TAG}-dev.${GITHUB_SHA::7}" >> $GITHUB_ENV
+          npm --prefix backend version "$version" --no-git-tag-version --allow-same-version --ignore-scripts
+          npm --prefix frontend version "$version" --no-git-tag-version --allow-same-version --ignore-scripts
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Set Version
-        run: |
-          yq -iP '.version = strenv(REL_VERSION)' backend/package.json -o json
-          yq -iP '.version = strenv(REL_VERSION)' frontend/package.json -o json
-          yq -i '.version = strenv(REL_VERSION) | .appVersion = strenv(REL_VERSION)' dev/chart/Chart.yaml
-
-      - name: Create Draft Release
-        if: github.event_name == 'workflow_dispatch'
-        uses: ncipollo/release-action@v1.21.0
-        with:
-          prerelease: true
-          draft: false
-          commit: ${{ github.sha }}
-          tag: ${{ env.REL_VERSION }}
-          name: ${{ env.REL_VERSION }}
-          body: '*pending*'
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate CHANGELOG
-        if: github.event_name == 'workflow_dispatch'
-        id: changelog
-        uses: requarks/changelog-action@v1
-        with:
-          token: ${{ github.token }}
-          tag: ${{ env.REL_VERSION }}
-          writeToFile: false
-
-      # ---------------------------------------------------
-      # UPLOAD SOURCE TRANSLATIONS
-      # ---------------------------------------------------
-      - name: Upload translations source file
-        if: github.event_name == 'workflow_dispatch'
-        uses: crowdin/github-action@v3
-        env:
-          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
-          CROWDIN_BASE_PATH: ${{ github.workspace }}
-        with:
-          command: 'upload'
-          command_args: '--config dev/crowdin.yml'
-
-      # ---------------------------------------------------
-      # BUILD FRONTEND
-      # ---------------------------------------------------
-      - name: Build Assets
+      - name: Build frontend assets
         working-directory: frontend
         run: |
           npm ci
           npm run build
 
-      - name: Build Blocks
+      - name: Build blocks
         working-directory: blocks
         run: |
           npm ci
           npm run build
 
-      # ---------------------------------------------------
-      # BUILD CONTAINER IMAGES
-      # ---------------------------------------------------
-      - name: Generate Docker Meta
+      - name: Generate image metadata
         id: meta
         uses: docker/metadata-action@v6
         with:
-          flavor: |
-            latest=false
-          images: |
-            requarks/wiki
-            ghcr.io/requarks/wiki
-          tags: |
-            type=semver,pattern={{version}},value=${{ env.REL_VERSION }}
-            type=raw,value=${{ steps.semver.outputs.nextMajorStrict }},enable=${{ github.event_name == 'workflow_dispatch' }}
-            type=raw,value=${{ steps.semver.outputs.nextMinorStrict }},enable=${{ github.event_name == 'workflow_dispatch' }}
+          images: ghcr.io/${{ github.repository }}
+          flavor: latest=false
+          tags: type=raw,value=${{ steps.release.outputs.version }}
           labels: |
-            org.opencontainers.image.title=Wiki.js
-            org.opencontainers.image.description=Wiki.js - Next Generation Open Source Wiki
-            org.opencontainers.image.documentation=https://docs.js.wiki
-          annotations: |
-            org.opencontainers.image.title=Wiki.js
-            org.opencontainers.image.description=Wiki.js - Next Generation Open Source Wiki
-            org.opencontainers.image.documentation=https://docs.js.wiki
+            org.opencontainers.image.title=Wiki.js with Nord theme
+            org.opencontainers.image.description=Nord-themed fork of Wiki.js
 
-      - name: Login to GitHub Container Registry
-        uses: docker/login-action@v4
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
         with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Login to DockerHub
-        uses: docker/login-action@v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          platforms: arm64
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
-      - name: Build and push Docker images
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -154,80 +83,3 @@ jobs:
           platforms: linux/amd64,linux/arm64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          annotations: ${{ steps.meta.outputs.annotations }}
-
-      # ---------------------------------------------------
-      # BUILD HELM/OCI CHARTS
-      # ---------------------------------------------------
-      - name: Set up Helm
-        if: github.event_name == 'workflow_dispatch'
-        uses: azure/setup-helm@v5
-
-      - name: Package and push Helm chart
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          helm lint --strict dev/chart
-          helm package dev/chart --destination _chart
-          echo "$REGISTRY_TOKEN" | helm registry login ghcr.io --username ${{ github.actor }} --password-stdin
-          helm push "_chart/wiki-${REL_VERSION}.tgz" oci://ghcr.io/requarks/charts
-
-      # ---------------------------------------------------
-      # PACKAGE BUILD TARBALL
-      # ---------------------------------------------------
-      - name: Prepare build archive
-        run: |
-          mkdir -p _dist/blocks
-          cp -R assets _dist/assets
-          cp -R blocks/compiled _dist/blocks/compiled
-          cp -R backend _dist/backend
-          cp LICENSE _dist/LICENSE
-          cp config.sample.yml _dist/config.sample.yml
-          find ./_dist/ -printf "%P\n" | tar -czf wiki-js.tar.gz --no-recursion -C ./_dist/ -T -
-
-      - name: Upload Build Artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: build
-          path: wiki-js.tar.gz
-
-      # ---------------------------------------------------
-      # FINALIZE RELEASE
-      # ---------------------------------------------------
-      - name: Finalize Release
-        if: github.event_name == 'workflow_dispatch'
-        uses: ncipollo/release-action@v1.21.0
-        with:
-          allowUpdates: true
-          makeLatest: true
-          draft: false
-          tag: ${{ env.REL_VERSION }}
-          name: ${{ env.REL_VERSION }}
-          body: ${{ steps.changelog.outputs.changes }}
-          artifacts: "wiki-js.tar.gz"
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      # ---------------------------------------------------
-      # NOTIFY
-      # ---------------------------------------------------
-      - name: Notify Telegram Channel
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          TELEGRAM_TO: ${{ secrets.TELEGRAM_TO }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-        run: node dev/ci/notify-telegram.js
-
-      - name: Notify Discord Channel
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: node dev/ci/notify-discord.js
-
-      - name: Notify Bluesky
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          BSKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
-          BSKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-        run: node dev/ci/notify-bluesky.js
-
