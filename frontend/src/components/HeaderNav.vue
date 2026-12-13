@@ -38,7 +38,7 @@
           flat
           round
           dense
-          :icon="searchRowIsOpen ? `la:times` : `la:search`"
+          :icon="searchRowIsOpen ? `ri:close-line` : `ri:search-line`"
           color="white"
           :aria-label="searchRowIsOpen ? t(`common.actions.close`) : t(`common.header.search`)"
           :aria-expanded="searchRowIsOpen"
@@ -55,7 +55,7 @@
             flat
             round
             dense
-            icon="la:plus-circle"
+            icon="ri:add-circle-line"
             color="blue-4"
             :aria-label="t(`common.header.create`)">
             <w-tooltip>{{ t('common.header.create') }}</w-tooltip>
@@ -68,7 +68,7 @@
             flat
             round
             dense
-            icon="mdi:museum-outline"
+            icon="ri:book-shelf-line"
             color="positive"
             :aria-label="t(`common.header.library`)">
             <w-tooltip>{{ t('common.header.library') }}</w-tooltip>
@@ -80,7 +80,7 @@
             flat
             round
             dense
-            icon="mdi:inbox-full"
+            icon="ri:inbox-line"
             color="amber"
             to="/_inbox"
             :aria-label="inboxLabel">
@@ -99,7 +99,7 @@
             flat
             round
             dense
-            icon="la:tools"
+            icon="ri:tools-line"
             color="pink"
             to="/_admin"
             :aria-label="t(`common.header.admin`)">
@@ -126,7 +126,7 @@
               class="header-login-btn ml-4"
               flat
               rounded
-              icon="la:sign-in-alt"
+              icon="ri:login-box-line"
               color="white"
               :label="$t(`common.actions.login`)"
               :aria-label="$t(`common.actions.login`)"

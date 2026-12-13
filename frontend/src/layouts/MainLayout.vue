@@ -28,7 +28,7 @@
           v-if="siteStore.locales.showMenu"
           class="py-4"
           flat
-          icon="la:globe"
+          icon="ri:globe-line"
           color="white"
           aria-label="Switch Locale">
           <locale-selector-menu anchor="top right" self="top left" />
@@ -38,7 +38,7 @@
           v-if="canBrowse"
           class="py-4"
           flat
-          icon="la:sitemap"
+          icon="ri:node-tree"
           color="white"
           :aria-label="t(`common.sidebar.browse`)">
           <nav-browse-menu anchor="top right" self="top left" />
@@ -51,7 +51,7 @@
           v-if="showEditNav"
           class="py-1"
           flat
-          icon="la:dharmachakra"
+          icon="ri:list-settings-line"
           color="white"
           aria-label="Edit Nav"
           size="sm">
@@ -73,7 +73,7 @@
               flat
               dense
               square
-              icon="la:globe"
+              icon="ri:globe-line"
               :label="siteStore.localeAlias(commonStore.locale)"
               :aria-label="siteStore.localeAlias(commonStore.locale)"
               size="sm">
@@ -87,7 +87,7 @@
             flat
             dense
             square
-            icon="la:sitemap"
+            icon="ri:node-tree"
             :label="t(`common.sidebar.browse`)"
             :aria-label="t(`common.sidebar.browse`)"
             size="sm">
@@ -97,7 +97,7 @@
         <nav-sidebar />
         <!-- -> Edit Nav is the whole bar now, so it is also what decides whether there is one -->
         <w-bar v-if="showEditNav" class="sidebar-footerbtns text-white" dense flush>
-          <w-btn class="flex-1" icon="la:dharmachakra" label="Edit Nav" flat>
+          <w-btn class="flex-1" icon="ri:list-settings-line" label="Edit Nav" flat>
             <w-menu ref="navEditMenu" anchor="top left" self="bottom left" :offset="[0, 10]">
               <nav-edit-menu
                 :menu-hide-handler="navEditMenu.hide"
@@ -129,7 +129,7 @@
       <div v-if="showSidebarBtn" class="fixed bottom-0 left-0 z-30">
         <w-btn
           class="corner-btn corner-btn--left"
-          icon="la:bars"
+          icon="ri:menu-line"
           color="primary"
           round
           size="md"
@@ -169,7 +169,7 @@
         target=".page-container-scrl">
         <w-btn
           class="corner-btn corner-btn--right"
-          icon="la:arrow-up"
+          icon="ri:arrow-up-line"
           :color="scrollerAnchorX ? `sidebar-light` : `primary`"
           round
           size="md"

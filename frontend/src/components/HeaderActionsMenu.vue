@@ -4,7 +4,7 @@
     flat
     round
     dense
-    icon="la:ellipsis-v"
+    icon="ri:more-2-line"
     aria-label="More Actions">
     <!-- -> A dot for the unread notifications behind this menu, whose own row carries the count -->
     <w-badge v-if="notificationsStore.badge" color="negative" rounded floating />
@@ -49,11 +49,11 @@
         <!-- -> To whoever may write pages or create live notes, as the wide header's button is -->
         <w-item v-if="userStore.can(`write:pages`) || liveNoteStore.canCreate" clickable>
           <w-item-section avatar>
-            <w-icon name="la:plus-circle" class="text-blue-4" />
+            <w-icon name="ri:add-circle-line" class="text-blue-4" />
           </w-item-section>
           <w-item-section>{{ t('common.header.create') }}</w-item-section>
           <w-item-section side>
-            <w-icon name="la:angle-right" />
+            <w-icon name="ri:arrow-right-s-line" />
           </w-item-section>
           <page-new-menu hide-asset-btn offer-live-note @new-page="close" />
         </w-item>
@@ -61,17 +61,17 @@
                 too, and this opens the same one. Everybody's, since only its File Manager row is gated -->
         <w-item clickable>
           <w-item-section avatar>
-            <w-icon name="mdi:museum-outline" class="text-positive" />
+            <w-icon name="ri:book-shelf-line" class="text-positive" />
           </w-item-section>
           <w-item-section>{{ t('common.header.library') }}</w-item-section>
           <w-item-section side>
-            <w-icon name="la:angle-right" />
+            <w-icon name="ri:arrow-right-s-line" />
           </w-item-section>
           <header-library-menu @navigate="close" />
         </w-item>
         <w-item v-if="userStore.authenticated" clickable to="/_inbox" @click="close">
           <w-item-section avatar>
-            <w-icon name="mdi:inbox-full" class="text-amber" />
+            <w-icon name="ri:inbox-line" class="text-amber" />
           </w-item-section>
           <w-item-section>{{ t('inbox.title') }}</w-item-section>
           <w-item-section v-if="notificationsStore.badge" side>
@@ -80,7 +80,7 @@
         </w-item>
         <w-item v-if="userStore.can(`access:admin`)" clickable to="/_admin" @click="close">
           <w-item-section avatar>
-            <w-icon name="la:tools" class="text-pink" />
+            <w-icon name="ri:tools-line" class="text-pink" />
           </w-item-section>
           <w-item-section>{{ t('common.header.admin') }}</w-item-section>
         </w-item>
@@ -104,13 +104,13 @@
         <template v-if="userStore.authenticated">
           <w-item clickable to="/_profile" @click="close">
             <w-item-section avatar>
-              <w-icon name="la:user-alt" class="text-primary" />
+              <w-icon name="ri:user-line" class="text-primary" />
             </w-item-section>
             <w-item-section>{{ t('common.header.profile') }}</w-item-section>
           </w-item>
           <w-item clickable @click="logout">
             <w-item-section avatar>
-              <w-icon name="la:sign-out-alt" class="text-red" />
+              <w-icon name="ri:logout-box-r-line" class="text-red" />
             </w-item-section>
             <w-item-section>{{ t('common.header.logout') }}</w-item-section>
           </w-item>
@@ -119,7 +119,7 @@
                 find it in here -->
         <w-item v-else clickable :to="loginLocationFrom(route.fullPath)" @click="close">
           <w-item-section avatar>
-            <w-icon name="la:sign-in-alt" class="text-primary" />
+            <w-icon name="ri:login-box-line" class="text-primary" />
           </w-item-section>
           <w-item-section>{{ t('common.actions.login') }}</w-item-section>
         </w-item>

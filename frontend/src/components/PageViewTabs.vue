@@ -107,7 +107,7 @@ const dir = computed(() => siteStore.localeDir(commonStore.locale))
 const tabs = computed(() => [
   {
     name: 'article',
-    icon: 'la:file-alt',
+    icon: 'ri:file-text-line',
     label: props.idea ? t('common.feedback.tabIdea') : t('common.comments.tabArticle'),
     count: 0
   },
@@ -115,7 +115,7 @@ const tabs = computed(() => [
     ? [
         {
           name: 'talk',
-          icon: 'la:comments',
+          icon: 'ri:chat-3-line',
           label: t('common.comments.tabTalk'),
           /*
             The count the page came with, not the length of a list this strip does not have: the badge
@@ -130,7 +130,7 @@ const tabs = computed(() => [
     ? [
         {
           name: 'links',
-          icon: 'la:link',
+          icon: 'ri:link',
           label: t('common.page.tabLinks'),
           /*
             No badge, and not for want of a number to put in one. What links here is filtered by what

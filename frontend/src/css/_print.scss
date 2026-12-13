@@ -201,9 +201,9 @@
     which is which wiki this page was printed from, and it does it in the width the house was already
     taking.
 
-    Matched on `data-icon` rather than on the crumb's position: `WIcon` writes the reference it drew
-    onto every branch it renders, so this says "the home icon" instead of "whatever is first", and it
-    stops matching by itself if that crumb ever stops being a house.
+    `WIcon` exposes the icon reference in `data-icon`. The version view uses the Line Awesome home
+    icon. The article view uses the Remix home icon, so its selector also checks the first list
+    item to leave user-selected Remix home icons on later crumbs visible.
 
     Drawn as a background on the link rather than swapped in the markup, because the swap is a
     statement about paper and nothing else -- `WBreadcrumbs` is a shared component and this is not a
@@ -213,10 +213,12 @@
     1.25em is the house's own size: `.w-breadcrumbs__el-icon` sets 125%, so the glyph draws at 1.25em
     of the bar's text. The crumb carries no label, so it needs no margin either.
   */
-  .page-breadcrumbs [data-icon='la:home'] {
+  .page-breadcrumbs [data-icon='la:home'],
+  .page-breadcrumbs li:first-child [data-icon='ri:home-4-line'] {
     display: none;
   }
-  .page-breadcrumbs .w-breadcrumbs__el:has([data-icon='la:home'])::before {
+  .page-breadcrumbs .w-breadcrumbs__el:has([data-icon='la:home'])::before,
+  .page-breadcrumbs li:first-child .w-breadcrumbs__el:has([data-icon='ri:home-4-line'])::before {
     content: '';
     display: inline-block;
     width: 1.25em;

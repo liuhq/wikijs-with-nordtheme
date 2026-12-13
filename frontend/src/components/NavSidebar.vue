@@ -36,7 +36,7 @@
       <!-- -> Only in a menu opened from a `menu` item: back to the one it was opened from -->
       <template v-if="siteStore.nav.stack.length > 0">
         <w-item clickable @click="siteStore.closeNavigationMenu">
-          <w-item-section side><w-icon name="la:arrow-left" color="white" /></w-item-section>
+          <w-item-section side><w-icon name="ri:arrow-left-line" color="white" /></w-item-section>
           <w-item-section class="text-white">{{ t('navEdit.goBack') }}</w-item-section>
         </w-item>
         <w-separator dark />
@@ -47,7 +47,7 @@
       -->
       <template v-else-if="parentHref">
         <w-item :to="parentHref">
-          <w-item-section side><w-icon name="la:arrow-up" color="white" /></w-item-section>
+          <w-item-section side><w-icon name="ri:arrow-up-line" color="white" /></w-item-section>
           <w-item-section class="text-white">{{ t('navEdit.goUp') }}</w-item-section>
         </w-item>
         <w-separator dark />

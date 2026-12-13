@@ -26,7 +26,7 @@
           rounded
           color="primary"
           size="18px" />
-        <w-icon v-else class="header-search-lead" name="la:search" />
+        <w-icon v-else class="header-search-lead" name="ri:search-line" />
 
         <input
           ref="searchField"
@@ -61,7 +61,7 @@
           :aria-label="t('common.actions.clear')"
           @mousedown.prevent
           @click="clearSearch">
-          <w-icon name="la:times" />
+          <w-icon name="ri:close-line" />
         </button>
         <!--
           The shortcut hint doubles as the focus affordance, so it gives way to whatever the field
@@ -144,7 +144,7 @@
               square
               color="grey-8"
               text-color="white"
-              icon="la:hashtag"
+              icon="ri:hashtag"
               size="sm"
               clickable
               @click="addTag(tag)">

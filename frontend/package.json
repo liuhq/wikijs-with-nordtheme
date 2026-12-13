@@ -99,6 +99,7 @@
   "devDependencies": {
     "@iconify-json/la": "1.2.1",
     "@iconify-json/mdi": "1.2.3",
+    "@iconify-json/ri": "1.2.10",
     "@vitejs/plugin-vue": "6.1.1",
     "js-yaml": "5.5.1",
     "npm-check-updates": "23.1.1",

@@ -133,7 +133,7 @@
           v-if="userStore.authenticated && !isRedirect"
           flat
           dense
-          :icon="pageStore.isWatching ? `mdi:bell` : `la:bell`"
+          :icon="pageStore.isWatching ? `ri:notification-3-fill` : `ri:notification-3-line`"
           :color="pageStore.isWatching ? `deep-orange-9` : `grey`"
           :aria-label="pageStore.isWatching ? t(`common.page.unwatch`) : t(`common.page.watch`)"
           :aria-pressed="pageStore.isWatching"
@@ -147,7 +147,7 @@
           v-if="siteStore.theme.showPrintBtn"
           flat
           dense
-          icon="la:print"
+          icon="ri:printer-line"
           color="grey"
           :aria-label="t(`common.actions.print`)"
           @click="printPage">
@@ -177,7 +177,7 @@
             slot, so anything written inside it is dropped — and an HTML badge could not live inside an
             SVG in any case. It floats against the button, which is the positioned box here.
           -->
-          <w-icon :name="pendingCount > 0 ? `mdi:inbox-full` : `la:inbox`" />
+          <w-icon :name="pendingCount > 0 ? `ri:inbox-fill` : `ri:inbox-line`" />
           <w-badge
             v-if="pendingCount > 0"
             color="deep-orange-9"
@@ -234,7 +234,7 @@
         <collab-presence class="me-2" />
         <w-btn
           class="ms-4 acrylic-btn"
-          icon="la:question-circle"
+          icon="ri:question-line"
           flat
           color="grey"
           :href="siteStore.docsBase + `/guide/editors/${editorStore.editor}`"
@@ -258,7 +258,7 @@
           <w-btn
             class="acrylic-btn"
             flat
-            icon="la:edit"
+            icon="ri:edit-line"
             color="deep-orange-9"
             :label="t(`common.actions.edit`)"
             :aria-label="t(`common.actions.edit`)"
@@ -270,7 +270,7 @@
           v-else
           class="acrylic-btn ms-4"
           flat
-          icon="la:edit"
+          icon="ri:edit-line"
           color="deep-orange-9"
           :label="t(`common.actions.edit`)"
           :aria-label="t(`common.actions.edit`)"
@@ -293,7 +293,7 @@
           <w-btn
             class="acrylic-btn"
             flat
-            icon="la:edit"
+            icon="ri:edit-line"
             color="deep-orange-9"
             :label="t(`common.actions.suggestEdits`)"
             :aria-label="t(`common.actions.suggestEdits`)"
@@ -305,7 +305,7 @@
           v-else
           class="acrylic-btn ms-4"
           flat
-          icon="la:edit"
+          icon="ri:edit-line"
           color="deep-orange-9"
           :label="
             pageStore.hasOpenSuggestion
@@ -324,7 +324,7 @@
         <w-btn
           class="acrylic-btn ms-2"
           flat
-          icon="la:times"
+          icon="ri:close-line"
           color="negative"
           :label="
             editorStore.hasPendingChanges ? t(`common.actions.discard`) : t(`common.actions.close`)
@@ -338,7 +338,7 @@
           class="acrylic-btn ms-2"
           v-if="isSuggesting"
           flat
-          icon="la:paper-plane"
+          icon="ri:send-plane-line"
           color="positive"
           :label="t(`common.actions.submitEdits`)"
           :aria-label="t(`common.actions.submitEdits`)"
@@ -349,7 +349,7 @@
           class="acrylic-btn ms-2"
           v-else-if="editorStore.mode === `create`"
           flat
-          icon="la:check"
+          icon="ri:check-line"
           color="positive"
           :label="t(`editor.createPage`)"
           :aria-label="t(`editor.createPage`)"
@@ -359,7 +359,7 @@
           <w-btn
             class="acrylic-btn"
             flat
-            icon="la:check"
+            icon="ri:check-line"
             color="positive"
             :label="t(`common.actions.saveChanges`)"
             :aria-label="t(`common.actions.saveChanges`)"
@@ -372,7 +372,7 @@
             <w-btn
               class="acrylic-btn"
               flat
-              icon="la:check-double"
+              icon="ri:check-double-line"
               color="positive"
               :aria-label="t(`common.actions.saveAndClose`)"
               :disabled="!editorStore.hasPendingChanges"

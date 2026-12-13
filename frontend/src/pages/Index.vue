@@ -1477,7 +1477,7 @@ const blogHref = computed(
 
 /** The chevron between two crumbs points down the trail, which right to left is to the left. */
 const crumbSeparator = computed(() =>
-  siteStore.localeDir(commonStore.locale) === 'rtl' ? 'la:angle-left' : 'la:angle-right'
+  siteStore.localeDir(commonStore.locale) === 'rtl' ? 'ri:arrow-left-s-line' : 'ri:arrow-right-s-line'
 )
 
 /**
@@ -1488,7 +1488,7 @@ const breadcrumbs = computed(() => [
   // -> The home of the page's own locale, as every crumb after it is: a bare `/` is the primary's
   {
     key: 'home',
-    icon: 'la:home',
+    icon: 'ri:home-4-line',
     to: `${siteStore.localeUrlPrefix(pageStore.locale)}/`,
     ariaLabel: 'Home',
     tooltip: 'Home'
