@@ -233,14 +233,9 @@ export class BlockIndexElement extends LitElement {
         }
       }
 
-      /*
-        The row's accent: what its border turns on hover (or always, with colorfulBorder), the tint
-        under its hover gradient, its icon, its arrow and its tags. The site's primary, unless the page
-        has a color of its own and the block uses page colors -- render() then sets the page's pair of
-        shades on the row and marks it .has-accent. See ICON_COLORS.
-      */
+      /* Page colors can override the accent used for links and their hover state. */
       li {
-        --accent: var(--q-primary);
+        --accent: var(--color-primary-ink, var(--q-primary, #4c698b));
       }
       li.has-accent {
         --accent: var(--accent-light);
@@ -250,45 +245,41 @@ export class BlockIndexElement extends LitElement {
       }
 
       li {
-        background-color: #fafafa;
-        background-image: linear-gradient(to bottom, #fff, #fafafa);
-        border-right: 1px solid rgba(0, 0, 0, 0.05);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        border-left: 5px solid rgba(0, 0, 0, 0.1);
-        box-shadow: 0 3px 8px 0 rgba(116, 129, 141, 0.1);
+        --index-card-surface: var(--nord-panel, #fafafa);
+        --index-card-rule: var(--w-control-border, rgb(0 0 0 / 0.18));
+
+        background-color: var(--index-card-surface);
+        border: 1px solid var(--index-card-rule);
+        border-inline-start-width: 3px;
         padding: 0;
         border-radius: 5px;
         font-weight: 500;
         display: flex;
         align-items: stretch;
         justify-content: stretch;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
       }
       :host([dark]) li {
-        background-color: #222;
-        background-image: linear-gradient(to bottom, #161b22, #0d1117);
-        border-right: 1px solid rgba(0, 0, 0, 0.5);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.5);
-        border-left: 5px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
+        --index-card-surface: var(--nord-panel, #3b4252);
+        --index-card-rule: var(--w-control-border, rgb(255 255 255 / 0.23));
       }
-      /* -> background-color is the faint tint the gradient lets through at its foot; the dark one is opaque */
       li:hover {
-        background-color: var(--accent);
-        background-image: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.95));
-        cursor: pointer;
+        background-color: color-mix(in srgb, var(--index-card-surface) 93%, var(--accent));
       }
-      :host([dark]) li:hover {
-        background-image: linear-gradient(to bottom, #1e232a, #161b22);
+      li:active {
+        background-color: color-mix(in srgb, var(--index-card-surface) 86%, var(--accent));
       }
-      /*
-        -> The border in the accent: on hover, or all the time with colorfulBorder. Spelled out under
-           :host([dark]) too, whose border-left above would otherwise outrank the bare selectors.
-      */
       li:hover,
-      :host([dark]) li:hover,
-      ul.colorful-border li,
-      :host([dark]) ul.colorful-border li {
-        border-left-color: var(--accent);
+      li:focus-within,
+      ul.colorful-border li {
+        border-inline-start-color: var(--accent);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        li {
+          transition: none;
+        }
       }
       /*
         -> A grid rather than a row, for the sake of the tags, laid out as a links-grid card's body:
@@ -305,16 +296,18 @@ export class BlockIndexElement extends LitElement {
         align-content: center;
         color: var(--q-primary);
         /*
-          -> The right inset clears the arrow, which is positioned out of the flow and so takes no
-             room in the row on its own: its 16px offset, its 32px width, and the same 14px gap the
-             icon keeps on the left. Without it a long title or description runs under the arrow
-             instead of wrapping before it.
+          The end inset reserves the arrow's 16px offset, 32px width and 14px gap.
         */
-        padding: 0.75rem calc(16px + 32px + 14px) 0.75rem 1rem;
+        padding: 0.75rem 1rem;
+        padding-inline-end: calc(16px + 32px + 14px);
         text-decoration: none;
         flex: 1;
         column-gap: 14px;
         position: relative;
+      }
+      li a:focus-visible {
+        outline: 2px solid var(--color-primary-ink, var(--accent));
+        outline-offset: -2px;
       }
       li a.has-icon {
         grid-template-columns: auto minmax(0, 1fr);
@@ -431,7 +424,7 @@ export class BlockIndexElement extends LitElement {
         width: 32px;
         position: absolute;
         top: 50%;
-        right: 16px;
+        inset-inline-end: 16px;
         transform: translateY(-50%);
         pointer-events: none;
       }
@@ -441,8 +434,7 @@ export class BlockIndexElement extends LitElement {
       :host([dark]) li a > svg path {
         fill: rgba(255, 255, 255, 0.2);
       }
-      li:hover a > svg path,
-      :host([dark]) li:hover a > svg path {
+      li:is(:hover, :focus-within) a > svg path {
         fill: color-mix(in srgb, var(--accent) 50%, transparent);
       }
 

@@ -160,38 +160,32 @@ export class BlockPdfElement extends LitElement {
       :host {
         display: block;
 
-        --pdf-border: #e0e0e0;
-        --pdf-toolbar-bg: linear-gradient(to bottom, #fdfdfd, #eeeeee);
-        --pdf-toolbar-fg: #424242;
+        --pdf-border: var(--w-control-border, rgb(0 0 0 / 0.18));
+        --pdf-toolbar-bg: var(--nord5, #e5e9f0);
+        --pdf-toolbar-fg: var(--nord-ink, #2e3440);
+        --pdf-toolbar-accent: var(--color-primary-ink, var(--q-primary, #4c698b));
+        --pdf-toolbar-hover: var(--w-control-hover, rgb(0 0 0 / 0.09));
+        --pdf-toolbar-pressed: var(--w-control-pressed, rgb(0 0 0 / 0.16));
         --pdf-canvas-bg: #f1f3f5;
         --pdf-page-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
       }
       :host([dark]) {
-        --pdf-border: rgba(255, 255, 255, 0.15);
-        --pdf-toolbar-bg: linear-gradient(to bottom, #1b212a, #12161d);
-        --pdf-toolbar-fg: rgba(255, 255, 255, 0.7);
+        --pdf-border: var(--w-control-border, rgb(255 255 255 / 0.23));
+        --pdf-toolbar-bg: var(--nord1, #3b4252);
+        --pdf-toolbar-fg: var(--nord-ink, #eceff4);
+        --pdf-toolbar-accent: var(--color-primary-ink, #a6bacf);
+        --pdf-toolbar-hover: var(--w-control-hover, rgb(255 255 255 / 0.09));
+        --pdf-toolbar-pressed: var(--w-control-pressed, rgb(255 255 255 / 0.16));
         --pdf-canvas-bg: #12161d;
         --pdf-page-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
       }
 
-      /*
-        One raised box, with the toolbar and the pages clipped to its corners.
-
-        -> It also carries the gap below the block. On this element rather than :host: see block-index.
-      */
+      /* The frame clips the toolbar and pages to its corners. */
       .viewer {
         margin-bottom: 16px;
         border: 1px solid var(--pdf-border);
         border-radius: 6px;
         overflow: hidden;
-        box-shadow:
-          0 1px 3px rgb(0 0 0 / 0.1),
-          0 1px 2px rgb(0 0 0 / 0.06);
-      }
-      :host([dark]) .viewer {
-        box-shadow:
-          0 1px 3px rgb(0 0 0 / 0.5),
-          0 1px 2px rgb(0 0 0 / 0.35);
       }
 
       .toolbar {
@@ -201,7 +195,7 @@ export class BlockPdfElement extends LitElement {
         gap: 4px;
         padding: 4px 8px;
         border-bottom: 1px solid var(--pdf-border);
-        background-image: var(--pdf-toolbar-bg);
+        background-color: var(--pdf-toolbar-bg);
         color: var(--pdf-toolbar-fg);
         font-size: 13px;
         line-height: 1;
@@ -226,11 +220,15 @@ export class BlockPdfElement extends LitElement {
         cursor: pointer;
       }
       .tool:hover:not(:disabled) {
-        background-color: rgb(0 0 0 / 0.07);
-        color: var(--q-primary, #1976d2);
+        background-color: var(--pdf-toolbar-hover);
+        color: var(--pdf-toolbar-accent);
       }
-      :host([dark]) .tool:hover:not(:disabled) {
-        background-color: rgb(255 255 255 / 0.1);
+      .tool:active:not(:disabled) {
+        background-color: var(--pdf-toolbar-pressed);
+      }
+      .toolbar :is(.tool, input, select):focus-visible {
+        outline: 2px solid var(--pdf-toolbar-accent);
+        outline-offset: -2px;
       }
       .tool:disabled {
         opacity: 0.4;

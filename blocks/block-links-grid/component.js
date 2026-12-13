@@ -170,7 +170,17 @@ export class BlockLinksGridElement extends LitElement {
   static get styles() {
     return css`
       :host {
+        --links-card-surface: var(--nord-panel, #fafafa);
+        --links-card-rule: var(--w-control-border, rgb(0 0 0 / 0.18));
+        --links-card-ink: var(--color-primary-ink, var(--q-primary, #4c698b));
+
         display: block;
+      }
+
+      :host([dark]) {
+        --links-card-surface: var(--nord-panel, #3b4252);
+        --links-card-rule: var(--w-control-border, rgb(255 255 255 / 0.23));
+        --links-card-ink: var(--color-primary-ink, #a6bacf);
       }
 
       /*
@@ -188,43 +198,32 @@ export class BlockLinksGridElement extends LitElement {
         list-style: none;
       }
 
-      /*
-        Drawn as block-index draws a row: the same ground, the same hairline right and bottom, the
-        same shadow. Clipped so a picture at the top takes the card's rounded corners.
-      */
-      /* -> The cap comes from the maxHeight prop, set on the list by render() */
+      /* The cover follows the card corners, and maxHeight can shorten it. */
       li {
         display: flex;
         max-height: var(--card-max-height, none);
         overflow: hidden;
-        background-color: #fafafa;
-        background-image: linear-gradient(to bottom, #fff, #fafafa);
-        border: 1px solid rgba(0, 0, 0, 0.05);
+        background-color: var(--links-card-surface);
+        border: 1px solid var(--links-card-rule);
         border-radius: 5px;
-        box-shadow: 0 3px 8px 0 rgba(116, 129, 141, 0.1);
-        transition: box-shadow 0.15s ease;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
       }
-      :host([dark]) li {
-        background-color: #222;
-        background-image: linear-gradient(to bottom, #161b22, #0d1117);
-        border-color: rgba(0, 0, 0, 0.5);
-        box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
-      }
-      /*
-        -> The width block-index gives its left border, in the colour the card asked for. Repeated
-           under :host([dark]), whose border-color above outranks a bare li.has-accent and would
-           otherwise paint the accent over in the dark theme's hairline.
-      */
-      li.has-accent,
-      :host([dark]) li.has-accent {
-        border-left: 5px solid var(--card-accent);
+      li.has-accent {
+        border-inline-start: 3px solid var(--card-accent);
       }
       li:hover {
-        box-shadow: 0 4px 14px 0 rgba(116, 129, 141, 0.25);
+        border-color: var(--card-accent, var(--links-card-ink));
+        background-color: color-mix(in srgb, var(--links-card-surface) 93%, var(--links-card-ink));
       }
-      :host([dark]) li:hover {
-        background-image: linear-gradient(to bottom, #1e232a, #161b22);
-        box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.45);
+      li:active {
+        background-color: color-mix(in srgb, var(--links-card-surface) 86%, var(--links-card-ink));
+      }
+      @media (prefers-reduced-motion: reduce) {
+        li {
+          transition: none;
+        }
       }
 
       /* -> The whole card is the link, so everything below is laid out inside the anchor */
@@ -233,11 +232,11 @@ export class BlockLinksGridElement extends LitElement {
         flex-direction: column;
         flex: 1;
         min-width: 0;
-        color: var(--q-primary);
+        color: var(--links-card-ink);
         text-decoration: none;
       }
       a:focus-visible {
-        outline: 2px solid var(--q-primary);
+        outline: 2px solid var(--links-card-ink);
         outline-offset: -2px;
         border-radius: 5px;
       }

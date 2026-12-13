@@ -71,41 +71,21 @@ Content of the second tab.
         display: block;
       }
 
-      /*
-        One raised card: the border and the rounded corners belong to the outer box, and clipping to
-        it is what rounds the strip's top corners and the panel's bottom ones without either of them
-        having to know where it sits.
-
-        -> It also carries the gap below the block. On this element rather than :host: see block-index.
-      */
+      /* The frame rounds both the strip and the panel. */
       .tabs {
         margin-bottom: 16px;
         border: 1px solid var(--tabs-border);
         border-radius: 6px;
         overflow: hidden;
-        box-shadow:
-          0 1px 3px rgb(0 0 0 / 0.1),
-          0 1px 2px rgb(0 0 0 / 0.06);
-      }
-      :host([dark]) .tabs {
-        box-shadow:
-          0 1px 3px rgb(0 0 0 / 0.5),
-          0 1px 2px rgb(0 0 0 / 0.35);
       }
 
-      /*
-        The whole row is the unselected surface, tabs and the space past the last one alike, so the
-        gradient is drawn once here and the tabs sit on it rather than repeating it. The line along
-        the bottom is the panel's top edge; the tabs are pulled down onto it so the active one can
-        paint over its own stretch and open the seam into the panel.
-      */
       .strip {
         display: flex;
         flex-wrap: wrap;
         margin: 0;
         padding: 0;
         border-bottom: 1px solid var(--tabs-border);
-        background-image: var(--tabs-strip-bg);
+        background-color: var(--tabs-strip-bg);
       }
 
       .tab {
@@ -113,11 +93,9 @@ Content of the second tab.
         align-items: center;
         gap: 6px;
         margin-bottom: -1px;
-        padding: 10px 18px;
+        padding: 11px 18px;
         border: 0;
-        border-right: 1px solid var(--tabs-border);
-        border-bottom: 1px solid transparent;
-        border-top: 3px solid transparent;
+        border-block-end: 2px solid transparent;
         background-color: transparent;
         color: var(--tabs-inactive-fg);
         font: inherit;
@@ -128,25 +106,27 @@ Content of the second tab.
           background-color 0.15s ease,
           color 0.15s ease;
       }
-      .tab:hover:not(.is-active) {
-        background-color: rgb(255 255 255 / 0.5);
-        color: var(--tabs-active-label);
+      .tab:hover {
+        background-color: var(--tabs-hover);
+        color: var(--tabs-active-fg);
       }
-      :host([dark]) .tab:hover:not(.is-active) {
-        background-color: rgb(255 255 255 / 0.05);
+      .tab:active {
+        background-color: var(--tabs-pressed);
       }
       .tab:focus-visible {
         outline: 2px solid var(--tabs-active-fg);
         outline-offset: -3px;
       }
 
-      /* -> Flat panel colour, which is what lifts it out of the row's gradient */
       .tab.is-active {
-        border-top-color: var(--tabs-active-fg);
-        border-bottom-color: var(--tabs-panel-bg);
-        background-color: var(--tabs-panel-bg);
-        background-image: none;
-        color: var(--tabs-active-label);
+        border-block-end-color: var(--tabs-active-fg);
+        color: var(--tabs-active-fg);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .tab {
+          transition: none;
+        }
       }
 
       .tab svg {
@@ -195,10 +175,6 @@ Content of the second tab.
         display this block writes onto them: nothing in here reaches either. See the block-tab rules in
         the print section of the app's css/_page-contents.scss.
 
-        The frame stays, and it is the reason for the one thing that does change here: with the strip
-        gone it is all that says these sections were one set, so it keeps its border and its radius and
-        gives up only the shadow, which prints as a grey smudge along two edges and lifts nothing.
-
         What the panel gives up is its padding, down from 16px/20px to 8px all round. On screen that
         inset is what holds a panel's content off the frame around it; on paper it is 40px of the
         measure spent on white space that the label bar and the spine inside it already mark out --
@@ -209,27 +185,18 @@ Content of the second tab.
         .strip {
           display: none;
         }
-        .tabs,
-        :host([dark]) .tabs {
-          box-shadow: none;
-        }
         .panel {
           padding: 8px;
         }
       }
 
       :host {
-        --tabs-border: #e0e0e0;
-        --tabs-strip-bg: linear-gradient(to bottom, #fdfdfd, #eeeeee);
-        --tabs-inactive-fg: #424242;
-        --tabs-active-fg: var(--q-primary, #1976d2);
-        /*
-          The label of the tab being pointed at or opened. The active foreground, except on dark,
-          where writing in a mid-tone picked to read on white is too dim -- the strip and the panel
-          both sit near #1b212a. The edge that marks the open tab and the focus ring keep the plain
-          brand colour: they are shapes rather than writing, and read at that weight.
-        */
-        --tabs-active-label: var(--tabs-active-fg);
+        --tabs-border: rgb(0 0 0 / 0.18);
+        --tabs-strip-bg: var(--nord5, #e5e9f0);
+        --tabs-inactive-fg: var(--nord3, #4c566a);
+        --tabs-active-fg: var(--q-primary, #4c698b);
+        --tabs-hover: rgb(0 0 0 / 0.07);
+        --tabs-pressed: rgb(0 0 0 / 0.14);
         --tabs-panel-bg: #fff;
       }
       /*
@@ -246,12 +213,13 @@ Content of the second tab.
       */
       @media not print {
         :host([dark]) {
-          --tabs-border: rgba(255, 255, 255, 0.15);
-          --tabs-strip-bg: linear-gradient(to bottom, #1b212a, #12161d);
-          --tabs-inactive-fg: rgba(255, 255, 255, 0.7);
-          /* -> A mix of --q-primary, so a re-themed site's own hue comes with it. See block-index. */
-          --tabs-active-label: var(--color-primary-light);
-          --tabs-panel-bg: #1e232a;
+          --tabs-border: var(--w-control-border, rgb(255 255 255 / 0.23));
+          --tabs-strip-bg: var(--nord-dark-panel, #343a47);
+          --tabs-inactive-fg: var(--nord4, #d8dee9);
+          --tabs-active-fg: var(--color-primary-ink, #a6bacf);
+          --tabs-hover: var(--w-control-hover, rgb(255 255 255 / 0.09));
+          --tabs-pressed: var(--w-control-pressed, rgb(255 255 255 / 0.16));
+          --tabs-panel-bg: var(--nord1, #3b4252);
         }
       }
     `

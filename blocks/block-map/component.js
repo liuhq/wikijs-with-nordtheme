@@ -166,14 +166,29 @@ export class BlockMapElement extends LitElement {
           color: var(--control-link);
         }
 
-        /* -> Leaflet's zoom buttons are white by default, which is a lamp on a dark map */
+        .leaflet-container .leaflet-bar {
+          border: 1px solid var(--edge);
+          box-shadow: none;
+        }
+
+        /* Zoom buttons use the block's light or dark control palette. */
         .leaflet-container .leaflet-bar a {
           background-color: var(--control-bg);
           color: var(--control-fg);
           border-bottom-color: var(--edge);
         }
-        .leaflet-container .leaflet-bar a:hover {
+        .leaflet-container .leaflet-bar a.leaflet-disabled {
+          opacity: 0.55;
+        }
+        .leaflet-container .leaflet-bar a:not(.leaflet-disabled):hover {
           background-color: color-mix(in srgb, var(--control-bg) 90%, var(--control-fg));
+        }
+        .leaflet-container .leaflet-bar a:not(.leaflet-disabled):active {
+          background-color: color-mix(in srgb, var(--control-bg) 82%, var(--control-fg));
+        }
+        .leaflet-container .leaflet-bar a:focus-visible {
+          outline: 2px solid var(--control-fg);
+          outline-offset: -2px;
         }
 
         .error {
