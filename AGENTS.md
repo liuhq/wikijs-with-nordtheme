@@ -39,6 +39,27 @@ Requires Node.js **26+** and PostgreSQL **17+**. All three workspaces are ESM (`
 The backend is **TypeScript 7**; `frontend/` and `blocks/` are JavaScript. See
 [TypeScript (backend)](./backend/AGENTS.md#typescript-backend).
 
+## Fork scope
+
+Keep fork-specific application changes limited to presentation. Use Nord for dark appearance and
+Nord Light for light appearance across the interface, editors, and rendered code blocks. Apply the
+fork's visual defaults in place of upstream defaults and honor saved custom appearance choices and
+color vision accessibility settings. Allow purely visual runtime switching, such as palette
+selection and Monaco highlighting, using the existing appearance settings.
+
+Keep route behavior, API contracts, permissions, database schemas and migrations, stored data formats,
+and content editing, saving, and rendering semantics aligned with the upstream release. Report
+functional bugs to upstream Wiki.js using the form linked in the [README](./README.md).
+
+Limit icon replacement to fixed, application-defined UI positions. Use standard `ri:` references for
+Remix Icon and bundle the SVGs at build time. Preserve fixed MDI icons on admin page buttons.
+Treat icon set management in **Admin → Icons**, including the MDI collection, as upstream application
+behavior. User-selected icons and icons in content, content blocks, and user-configured navigation
+follow the existing Iconify flow. See the [frontend icon generator](./frontend/scripts/generate-icons.mjs)
+and [icon guidance](./dev/agent-guidance/rules/icons.md).
+
+Repository guidance and local development tooling may change to support the theme.
+
 ## Layout
 
 ### Root
