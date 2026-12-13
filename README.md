@@ -1,29 +1,15 @@
 > [!NOTE]
 > This Nord-themed fork of Wiki.js limits its changes to appearance.
-> See [Nord releases](#nord-releases) for versioning and container images.
+> For the fork's versioning and published images, see [Versions and container images](#versions-and-container-images).
 > Please report functional bugs using the [upstream Wiki.js bug report form](https://github.com/requarks/wiki/issues/new?template=1-report-a-bug.yml).
 
-## Nord releases
+## Versions and container images
 
 This fork uses the upstream Wiki.js major and minor version numbers. The patch number tracks this
 fork's own iterations. The first Nord release is `3.9.0`, based on Wiki.js `3.9.0`.
 
-Browse available image tags and pull commands on [GitHub Packages](https://github.com/liuhq/wikijs-with-nordtheme/pkgs/container/wikijs-with-nordtheme).
-
-To publish a container image, push the release commit on `nordtheme` and then push a Git tag in the
-form `nordtheme-<major>.<minor>.<patch>`. The prefix makes the fork's tags distinct from upstream tags.
-Use the remote for this fork in place of `origin` if it has a different name.
-
-```sh
-git push origin nordtheme
-git tag -a nordtheme-3.9.0 -m 'Nord theme 3.9.0' nordtheme
-git push origin refs/tags/nordtheme-3.9.0
-```
-
-The [Publish Nord Image workflow](.github/workflows/build.yml) publishes the Linux `amd64` and
-`arm64` images as `ghcr.io/liuhq/wikijs-with-nordtheme:3.9.0`. New packages are private by
-default. To allow anonymous pulls, set the package visibility to **Public** in **Package settings**
-after the first publish.
+Published image tags and pull commands are available on
+[GitHub Packages](https://github.com/liuhq/wikijs-with-nordtheme/pkgs/container/wikijs-with-nordtheme).
 
 ## Development
 

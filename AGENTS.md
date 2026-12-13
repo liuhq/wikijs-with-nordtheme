@@ -60,6 +60,28 @@ and [icon guidance](./dev/agent-guidance/rules/icons.md).
 
 Repository guidance and local development tooling may change to support the theme.
 
+## Publishing Nord images
+
+Push the release commit on `nordtheme`, then push an annotated tag in the form
+`nordtheme-<major>.<minor>.<patch>`. The `nordtheme-` prefix distinguishes fork release tags from
+upstream tags.
+
+These commands illustrate the `3.9.0` release. For a new release, substitute an unused version and
+use the fork's configured remote if it differs from `origin`.
+
+```sh
+git push origin nordtheme
+git tag -a nordtheme-3.9.0 -m 'Nord theme 3.9.0' nordtheme
+git push origin refs/tags/nordtheme-3.9.0
+```
+
+The workflow publishes Linux `amd64` and `arm64` images using the numeric version from the Git tag.
+The example produces `ghcr.io/liuhq/wikijs-with-nordtheme:3.9.0`. See the
+[Publish Nord Image workflow](.github/workflows/build.yml).
+
+New packages are private by default. To allow anonymous pulls, set the package visibility to
+**Public** in **Package settings** after the first publish.
+
 ## Layout
 
 ### Root
