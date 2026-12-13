@@ -8,6 +8,8 @@
 This fork uses the upstream Wiki.js major and minor version numbers. The patch number tracks this
 fork's own iterations. The first Nord release is `3.9.0`, based on Wiki.js `3.9.0`.
 
+Browse available image tags and pull commands on [GitHub Packages](https://github.com/liuhq/wikijs-with-nordtheme/pkgs/container/wikijs-with-nordtheme).
+
 To publish a container image, push the release commit on `nordtheme` and then push a Git tag in the
 form `nordtheme-<major>.<minor>.<patch>`. The prefix makes the fork's tags distinct from upstream tags.
 Use the remote for this fork in place of `origin` if it has a different name.
